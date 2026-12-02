@@ -102,14 +102,23 @@ export const nautica: SiteRender = (c) => {
         ) : null}
       </div>
     ),
-    nav: c.chips.length ? (
+    nav: c.chips.length || c.strip.length ? (
       <div className="na-nav">
         {c.chipsTitle ? <span className="na-nav-title">{c.chipsTitle}</span> : null}
-        <div className="na-nav-row">
-          {c.chips.map((chip, i) => (
-            <Act key={i} c={c} to={chip} id={`chip-${i}`} className={i === 0 ? "on" : undefined} />
-          ))}
-        </div>
+        {c.chips.length ? (
+          <div className="na-nav-row">
+            {c.chips.map((chip, i) => (
+              <Act key={i} c={c} to={chip} id={`chip-${i}`} className={i === 0 ? "on" : undefined} />
+            ))}
+          </div>
+        ) : null}
+        {c.strip.length ? (
+          <div className="na-nav-strip">
+            {c.strip.map((word, i) => (
+              <span key={i}>{word}</span>
+            ))}
+          </div>
+        ) : null}
       </div>
     ) : null,
     catalog:

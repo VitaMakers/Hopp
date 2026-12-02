@@ -133,3 +133,6 @@
 .site-nautica .na-footer > span { min-width: 0; opacity: 0.85; overflow-wrap: anywhere; }
 .site-nautica .na-socials { display: flex; gap: 12px; flex: none; }
 .site-nautica .na-socials svg { width: 15px; height: 15px; }
+/* Optional "Faixa de palavras" row under the menu (shows only when filled). */
+.site-nautica .na-nav-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 12px; }
+.site-nautica .na-nav-strip span { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: color-mix(in srgb, var(--s-text) 60%, var(--s-bg)); }

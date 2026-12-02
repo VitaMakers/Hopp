@@ -45,6 +45,11 @@ export const vetta: SiteRender = (c) => {
             </h1>
           ) : null}
           {c.hero.sub ? <p className="vt-sub">{c.hero.sub}</p> : null}
+          {c.hero.cta2.label ? (
+            <Act c={c} to={c.hero.cta2} id="cta2" className="vt-cta2">
+              {c.hero.cta2.label} <ArrowRight />
+            </Act>
+          ) : null}
           {c.hero.card.name ? (
             <Act c={c} to={{ label: c.hero.card.name, href: c.hero.card.href }} id="hero-card" className="vt-herocard">
               {c.hero.card.label ? <small>{c.hero.card.label}</small> : null}
