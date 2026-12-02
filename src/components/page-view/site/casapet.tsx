@@ -35,7 +35,10 @@ export const casapet: SiteRender = (c) => {
           {c.hero.showName ? (
             <div className="cp-brand">
               {c.logo ? <Img src={c.logo} alt="" className="cp-logo" /> : <Paw />}
-              <b>{c.brand}</b>
+              <span className="cp-brand-text">
+                <b>{c.brand}</b>
+                {c.brandSub ? <small>{c.brandSub}</small> : null}
+              </span>
             </div>
           ) : (
             <span />

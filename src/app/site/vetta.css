@@ -88,3 +88,5 @@
 .site-vetta .vt-final p { padding: 0 4px; color: var(--vt-mut); }
 .site-vetta .sp-footer { padding: 14px 18px 20px; text-align: center; }
 .site-vetta .vt-footer { font-size: 11px; color: var(--vt-mut); }
+/* Optional second (outline) button on the cover (shows only when filled). */
+.site-vetta .vt-cta2 { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 18px; border: 1.5px solid color-mix(in srgb, var(--s-text) 45%, transparent); border-radius: 999px; font-size: 13px; font-weight: 600; }
