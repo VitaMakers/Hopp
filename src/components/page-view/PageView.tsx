@@ -604,6 +604,8 @@ const PREMIUM_RENDERS: Record<string, string[]> = {
   clinic: ["link", "product", "stats"],
 };
 for (const design of SITE_DESIGNS) PREMIUM_RENDERS[design] = ["link", "product", "stats"];
+// The artwork model draws only its links; any other block shows below the art.
+PREMIUM_RENDERS.natalarte = ["link"];
 
 // Scheduling block in "reveal" mode: a button that, on click, opens the
 // calendar embed in place (the visitor picks a date and time without leaving

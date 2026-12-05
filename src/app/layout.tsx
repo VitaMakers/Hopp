@@ -20,6 +20,11 @@ import "@fontsource/barlow-condensed/latin-800.css";
 import "@fontsource/barlow-condensed/latin-700-italic.css";
 import "@fontsource/barlow-condensed/latin-800-italic.css";
 import "@fontsource/anton/latin-400.css";
+import "@fontsource/caveat/latin-600.css";
+import "@fontsource/caveat/latin-700.css";
+import "@fontsource-variable/fraunces";
+import "@fontsource/great-vibes/latin-400.css";
+import "@fontsource-variable/cinzel";
 import "./premium.css";
 import "./site/index.css";
 

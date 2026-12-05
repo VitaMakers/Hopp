@@ -36,6 +36,7 @@ export type TemplateCollection = {
 
 // The "site" family: one collection per line of business, in this order.
 const SITE_CATEGORY_NOTES: [string, string][] = [
+  ["Datas", "Modelos para datas especiais, como Natal e fim de ano."],
   ["Imóveis", "Modelos para imobiliárias, corretores e imóveis de alto padrão."],
   ["Veículos", "Modelos para locadoras e lojas de carros."],
   ["Pet", "Modelos para pet shops, banho e tosa e veterinários."],

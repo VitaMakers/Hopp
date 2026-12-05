@@ -1,0 +1,225 @@
+/* Natal — festive restaurant link-in-bio (snow-capped cards, deep-red card).
+   Colours derive from the three theme colours: --s-bg (fundo), --s-text
+   (creme), --s-accent (dourado). A fixed festive green serves the WhatsApp
+   card and the "open" dots; a cream tone serves the menu card. */
+.site-natal {
+  font-family: "Fraunces Variable", "Playfair Display", Georgia, serif;
+  --nt-green: #1f6b40;
+  --nt-cream: #f1e6cf;
+  --nt-ink: #3a1418;
+  --nt-mut: color-mix(in srgb, var(--s-text) 62%, var(--s-bg));
+  --nt-panel: color-mix(in srgb, #7a2430 58%, var(--s-bg));
+  --nt-line: color-mix(in srgb, var(--s-text) 18%, transparent);
+  color: var(--s-text);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, #7a2430 40%, var(--s-bg)), var(--s-bg) 40%),
+    var(--s-bg);
+  padding-bottom: 8px;
+}
+/* Faint cross-hatch + sparkle texture. */
+.site-natal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--s-text) 4%, transparent) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--s-text) 4%, transparent) 0 1px, transparent 1px 12px),
+    radial-gradient(1.4px 1.4px at 18% 20%, color-mix(in srgb, var(--s-accent) 70%, transparent), transparent),
+    radial-gradient(1.4px 1.4px at 82% 14%, color-mix(in srgb, var(--s-text) 55%, transparent), transparent),
+    radial-gradient(1.4px 1.4px at 30% 46%, color-mix(in srgb, var(--s-accent) 55%, transparent), transparent),
+    radial-gradient(1.4px 1.4px at 90% 60%, color-mix(in srgb, var(--s-text) 45%, transparent), transparent),
+    radial-gradient(1.4px 1.4px at 10% 74%, color-mix(in srgb, var(--s-accent) 50%, transparent), transparent);
+  opacity: 0.6;
+}
+.site-natal > * { position: relative; }
+
+/* ---- script + greeting ---- */
+.site-natal .nt-script,
+.site-natal .nt-greet span { font-family: "Caveat", cursive; }
+.site-natal .nt-greet { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 14px 18px 0; color: var(--s-accent); font-weight: 400; }
+.site-natal .nt-greet span { font-size: clamp(36px, 12cqi, 48px); font-weight: 700; line-height: 1; }
+.site-natal .nt-greet.sm span { font-size: 30px; }
+.site-natal .nt-spk { color: var(--s-accent); font-size: 13px; }
+
+/* ---- hero ---- */
+.site-natal .nt-hero { position: relative; padding: 0 16px 8px; }
+.site-natal .nt-photo { position: absolute; left: 0; right: 0; top: 0; height: 320px; overflow: hidden; }
+.site-natal .nt-photo img { width: 100%; height: 100%; object-fit: cover; }
+.site-natal .nt-photo-fade { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--s-bg) 30%, transparent) 0%, color-mix(in srgb, var(--s-bg) 55%, transparent) 42%, var(--s-bg) 92%); }
+.site-natal .nt-hero-in { position: relative; text-align: center; }
+.site-natal .nt-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; }
+.site-natal .nt-brand { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; }
+.site-natal .nt-logo { width: 28px; height: 28px; object-fit: contain; }
+.site-natal .nt-star { color: var(--s-accent); }
+.site-natal .nt-socials { display: flex; gap: 8px; }
+.site-natal .nt-socials a { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: color-mix(in srgb, var(--s-bg) 40%, transparent); color: var(--s-text); }
+.site-natal .nt-socials svg { width: 15px; height: 15px; }
+.site-natal .nt-tag { display: inline-block; margin: 14px auto 0; padding: 8px 16px; border-radius: 10px; background: color-mix(in srgb, var(--nt-cream) 92%, transparent); color: var(--nt-ink); font-size: 11px; font-weight: 600; letter-spacing: 0.22em; }
+.site-natal .nt-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 150px; }
+.site-natal .nt-chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--nt-line); background: color-mix(in srgb, var(--s-bg) 45%, transparent); font-size: 12px; font-weight: 500; }
+.site-natal .nt-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--nt-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--nt-green) 34%, transparent); }
+.site-natal .nt-sub { margin: 12px 10px 0; font-size: 13px; line-height: 1.5; color: var(--nt-mut); }
+
+/* ---- cards: gold hairline frame, scale pattern, snow clump on the corner ---- */
+.site-natal .nt-card { position: relative; display: block; margin: 16px 14px 0; border-radius: 18px; background: var(--nt-card, var(--nt-panel)); border: 1.5px solid color-mix(in srgb, var(--s-accent) 78%, #7a5a20); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 14px 26px rgba(0, 0, 0, 0.32); isolation: isolate; }
+.site-natal .nt-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0.55; background-image: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.07) 21px, transparent 22px), radial-gradient(circle at 44px 44px, rgba(0, 0, 0, 0.1) 21px, transparent 22px); background-size: 44px 44px; }
+.site-natal .nt-snowc { position: absolute; left: -6px; top: -13px; width: 150px; height: 30px; z-index: 5; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.22)); }
+/* Photo on the right half, melting into the card colour. */
+.site-natal .nt-side { position: absolute; right: 0; top: 0; bottom: 0; width: 52%; border-radius: 0 16px 16px 0; overflow: hidden; z-index: -1; -webkit-mask-image: linear-gradient(90deg, transparent, #000 42%); mask-image: linear-gradient(90deg, transparent, #000 42%); }
+.site-natal .nt-side img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- reserve ---- */
+.site-natal .nt-reserve { margin-top: 26px; padding: 26px 20px 24px; }
+.site-natal .nt-reserve-body { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; max-width: 62%; }
+.site-natal .nt-reserve-body small { font-style: italic; font-size: 15px; font-weight: 400; }
+.site-natal .nt-reserve-body b { font-size: 26px; font-weight: 700; line-height: 1.08; letter-spacing: -0.01em; }
+
+/* ---- buttons ---- */
+.site-natal .nt-btn { display: inline-flex; align-items: center; gap: 9px; margin-top: 10px; padding: 8px 20px; border-radius: 999px; background: var(--nt-cream); color: var(--nt-ink); font-family: "Manrope Variable", system-ui, sans-serif; font-size: 13.5px; font-weight: 600; }
+.site-natal .nt-btn.solid { background: var(--s-accent); color: #2a140a; }
+.site-natal .nt-btn svg { width: 1.1em; height: 1.1em; }
+
+/* ---- action cards ---- */
+.site-natal .nt-links { display: flex; flex-direction: column; }
+.site-natal .nt-link { display: flex; align-items: center; min-height: 82px; padding: 16px 18px; }
+.site-natal .nt-link-ic { display: flex; align-items: center; justify-content: center; width: 66px; flex: none; padding-right: 16px; margin-right: 16px; border-right: 1.5px solid color-mix(in srgb, var(--s-accent) 70%, transparent); align-self: stretch; }
+.site-natal .nt-link-ic img, .site-natal .nt-link-ic svg { width: 44px; height: 44px; object-fit: contain; }
+.site-natal .nt-link-txt { min-width: 0; max-width: 68%; }
+.site-natal .nt-link-txt em { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; font-family: "Manrope Variable", sans-serif; font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--s-accent); }
+.site-natal .nt-link-txt em svg { width: 16px; height: 16px; }
+.site-natal .nt-link-txt b { display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 700; line-height: 1.1; }
+.site-natal .nt-link-txt b svg { width: 18px; height: 18px; flex: none; }
+.site-natal .nt-link-txt small { display: block; margin-top: 4px; font-family: "Manrope Variable", sans-serif; font-size: 12px; opacity: 0.9; }
+/* Card without an icon (e.g. location): eyebrow + big title + arched photo. */
+.site-natal .nt-plain { min-height: 104px; }
+.site-natal .nt-plain .nt-link-txt b { font-size: 23px; }
+.site-natal .nt-plain .nt-side { width: 40%; top: 10px; border-radius: 999px 999px 16px 0; -webkit-mask-image: none; mask-image: none; border-left: 1.5px solid color-mix(in srgb, var(--s-accent) 78%, #7a5a20); border-top: 1.5px solid color-mix(in srgb, var(--s-accent) 78%, #7a5a20); }
+/* Hanging "Olá!" tag with a sprig. */
+.site-natal .nt-hello { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 112px; height: 70px; }
+.site-natal .nt-sprig { position: absolute; left: -8px; bottom: -6px; width: 96px; }
+.site-natal .nt-hello i { position: absolute; right: 0; top: 4px; padding: 7px 14px 8px 20px; background: var(--nt-cream); color: #8c1f28; font-family: "Caveat", cursive; font-style: normal; font-weight: 700; font-size: 22px; line-height: 1; transform: rotate(-9deg); clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); }
+.site-natal .nt-on-light { color: var(--nt-ink); }
+
+/* ---- cream menu card with bow and wax seal ---- */
+.site-natal .nt-menu { margin-top: 26px; padding: 22px 18px 20px 86px; background: linear-gradient(135deg, #f6ecd8, #ecdfc4); min-height: 128px; }
+.site-natal .nt-menu::before { opacity: 0.25; }
+.site-natal .nt-bow { position: absolute; left: 6px; top: 6px; width: 74px; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.25)); }
+.site-natal .nt-menu-title { margin: 0; padding-right: 64px; font-size: 34px; font-weight: 700; line-height: 1; color: #8c1620; }
+.site-natal .nt-menu-sub { margin: 4px 0 0; font-style: italic; font-size: 15px; color: #8c1620; }
+.site-natal .nt-menu-row { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; color: var(--nt-ink); font-family: "Manrope Variable", sans-serif; }
+.site-natal .nt-menu-row b { font-size: 14px; font-weight: 600; }
+.site-natal .nt-menu-row em { font-style: normal; font-size: 11px; opacity: 0.7; }
+.site-natal .nt-dots { flex: 1; min-width: 14px; max-width: 60px; border-bottom: 2px dotted currentColor; opacity: 0.5; transform: translateY(-3px); }
+.site-natal .nt-menu-row svg { width: 18px; height: 18px; }
+.site-natal .nt-seal { position: absolute; right: 12px; top: -16px; width: 76px; height: 76px; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; background: radial-gradient(circle at 35% 30%, #c2323c, #8c1620 62%, #6b0f18); box-shadow: inset 0 0 0 5px rgba(0, 0, 0, 0.14), inset 0 2px 3px rgba(255, 255, 255, 0.25), 0 6px 12px rgba(0, 0, 0, 0.35); color: #f3dfc0; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.15; text-transform: uppercase; z-index: 5; }
+.site-natal .nt-seal span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+
+/* ---- como chegar ---- */
+.site-natal .nt-reach { margin-top: 26px; padding: 24px 18px 18px; }
+.site-natal .nt-eye-pin { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--nt-mut); }
+.site-natal .nt-eye-pin svg { width: 15px; height: 15px; color: var(--s-accent); }
+.site-natal .nt-reach-rows { margin-top: 10px; display: flex; flex-direction: column; }
+.site-natal .nt-reach-row { display: flex; align-items: baseline; gap: 8px; padding: 14px 0; border-top: 1px solid var(--nt-line); }
+.site-natal .nt-reach-row:first-child { border-top: 0; }
+.site-natal .nt-reach-row b { font-size: 21px; font-weight: 600; }
+.site-natal .nt-reach-row em { font-style: normal; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--nt-mut); }
+.site-natal .nt-reach-row svg { width: 17px; height: 17px; color: var(--s-accent); }
+.site-natal .nt-reach-row.off { opacity: 0.5; }
+
+/* ---- about ---- */
+.site-natal .nt-about { padding: 32px 18px 4px; text-align: center; }
+.site-natal .nt-about-img, .site-natal .nt-about-img img { display: block; width: 100%; height: 180px; object-fit: cover; }
+.site-natal .nt-about-img { border-radius: 18px; overflow: hidden; margin-bottom: 16px; }
+.site-natal .nt-eye { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--nt-mut); }
+.site-natal .nt-h2 { margin-top: 6px; font-size: 25px; font-weight: 600; line-height: 1.12; }
+.site-natal .nt-h2 .nt-script { display: inline; color: var(--s-accent); font-size: 1.3em; }
+.site-natal .nt-note { font-size: 13px; line-height: 1.55; color: var(--nt-mut); }
+.site-natal .nt-about .nt-note { margin-top: 10px; }
+
+/* ---- stats ---- */
+.site-natal .nt-stats { display: flex; margin: 30px 16px 0; padding: 18px 8px; border: 1px solid var(--nt-line); border-radius: 20px; }
+.site-natal .nt-stats > div { flex: 1; text-align: center; padding: 0 8px; }
+.site-natal .nt-stats > div + div { border-left: 1px solid var(--nt-line); }
+.site-natal .nt-stats b { display: block; font-size: 26px; font-weight: 600; color: var(--s-accent); }
+.site-natal .nt-stats span { font-size: 11px; color: var(--nt-mut); }
+
+/* ---- categories ---- */
+.site-natal .nt-navrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 22px 16px 0; }
+.site-natal .nt-navchip { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--nt-line); font-size: 13px; }
+.site-natal .nt-navchip.on { background: var(--s-accent); color: #2a140a; border-color: var(--s-accent); font-weight: 600; }
+
+/* ---- final + footer ---- */
+.site-natal .nt-final { margin-top: 26px; padding: 28px 18px 24px; text-align: center; }
+.site-natal .nt-final .nt-note { margin-top: 8px; }
+.site-natal .nt-final .nt-btn { margin-top: 14px; }
+.site-natal .nt-footer { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 24px 18px; color: var(--nt-mut); font-size: 12px; }
+/* Text keeps clear of the side photo; the arrow stays glued to the last word. */
+.site-natal .nt-link .nt-side { width: 38%; }
+.site-natal .nt-link-txt { max-width: none; flex: 1; padding-right: 0; }
+.site-natal .nt-link:has(.nt-side) .nt-link-txt { padding-right: 34%; }
+.site-natal .nt-link:has(.nt-hello) .nt-link-txt { padding-right: 96px; }
+.site-natal .nt-link-txt b { display: block; }
+.site-natal .nt-link-txt b svg { display: inline-block; vertical-align: -2px; margin-left: 4px; }
+.site-natal .nt-plain:has(.nt-side) .nt-link-txt { padding-right: 42%; }
+
+/* ===== v3: mirrors the owner's artwork ===== */
+.site-natal { display: flex; flex-direction: column; --nt-panel: color-mix(in srgb, #7d1620 62%, var(--s-bg)); --nt-cream: #f5e3c6; }
+.site-natal .sp-links, .site-natal .nt-links { display: contents; }
+.site-natal .sp-catalog ~ .sp, .site-natal .sp-catalog ~ .sp-links > .nt-links > * { order: 2; }
+.site-natal .nt-links > .nt-plain { order: 1; }
+.site-natal .sp-catalog ~ .sp-links .nt-plain { order: 2; }
+/* hero */
+.site-natal .nt-hero { padding: 0 0 6px; }
+.site-natal .nt-photo { position: absolute; left: 0; right: 0; top: 64px; height: 124px; }
+.site-natal .nt-photo-fade { background: linear-gradient(180deg, var(--s-bg) 0, transparent 22%, transparent 70%, var(--s-bg) 100%); }
+.site-natal .nt-hero-in { padding: 14px 14px 0; }
+.site-natal .nt-brand { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.site-natal .nt-brand .nt-star { font-size: 15px; line-height: 1; }
+.site-natal .nt-brand b { font-family: "Cinzel Variable", "Fraunces Variable", serif; font-size: clamp(26px, 9cqi, 36px); font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.05; text-shadow: 0 2px 10px var(--s-bg); }
+.site-natal .nt-brand small { display: flex; align-items: center; gap: 10px; font-family: "Manrope Variable", sans-serif; font-size: 8.5px; letter-spacing: 0.34em; text-transform: uppercase; text-shadow: 0 1px 6px var(--s-bg); }
+.site-natal .nt-brand small::before, .site-natal .nt-brand small::after { content: ""; width: 18px; height: 1px; background: currentColor; opacity: 0.7; }
+.site-natal .nt-hero-gap { height: 96px; }
+.site-natal .nt-script-line { margin: 0; font-family: "Great Vibes", "Caveat", cursive; font-weight: 400; font-size: clamp(30px, 9.6cqi, 40px); line-height: 1.05; color: var(--s-accent); text-shadow: 0 2px 8px var(--s-bg); }
+.site-natal .nt-tag { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 6px 0 0; padding: 0; background: none; color: var(--s-text); font-family: "Manrope Variable", sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 0.42em; }
+.site-natal .nt-chips { margin-top: 12px; }
+/* cards */
+.site-natal .nt-card { margin: 12px 13px 0; border-radius: 14px; }
+.site-natal .nt-reserve { margin-top: 18px; padding: 20px 18px 18px; min-height: 104px; }
+.site-natal .nt-reserve .nt-side { width: 50%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); }
+.site-natal .nt-reserve-body { max-width: 58%; }
+.site-natal .nt-reserve-body small { font-size: 13px; }
+.site-natal .nt-reserve-body b { font-size: 22px; white-space: nowrap; }
+.site-natal .nt-btn { margin-top: 8px; padding: 6px 16px; font-size: 12px; }
+.site-natal .nt-link { min-height: 66px; padding: 10px 14px; }
+.site-natal .nt-link-ic { width: 82px; padding-right: 12px; margin-right: 14px; }
+.site-natal .nt-link-ic img { width: 62px; height: 40px; }
+.site-natal .nt-link-ic svg { width: 38px; height: 38px; }
+.site-natal .nt-link-txt b { font-size: 16.5px; white-space: nowrap; }
+.site-natal .nt-link-txt small { font-size: 10.5px; margin-top: 2px; }
+.site-natal .nt-link:has(.nt-side) .nt-link-txt { padding-right: 0; }
+/* cut-out side art (box, tag): whole picture, no fading, may poke out */
+.site-natal .nt-side.cut { width: 32%; top: -8px; bottom: -4px; right: -4px; overflow: visible; -webkit-mask-image: none; mask-image: none; z-index: 1; }
+.site-natal .nt-side.cut img { object-fit: contain; object-position: right center; }
+.site-natal .nt-plain { min-height: 78px; padding: 12px 18px; }
+.site-natal .nt-plain .nt-link-txt b { font-size: 20px; }
+.site-natal .nt-plain .nt-link-txt em { font-size: 8.5px; margin-bottom: 4px; }
+.site-natal .nt-plain .nt-side { width: 37%; top: -12px; border-radius: 999px 999px 12px 0; }
+.site-natal .nt-menu { margin-top: 22px; padding: 16px 16px 14px 82px; min-height: 92px; background: linear-gradient(135deg, #f8e9cf, #f1dcb8); border-radius: 12px; }
+.site-natal .nt-bow { position: absolute; left: 2px; top: 2px; width: 72px; height: calc(100% - 4px); }
+.site-natal .nt-bow img { width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+.site-natal .nt-menu-title { font-size: 28px; color: #7d1018; }
+.site-natal .nt-menu-sub { font-size: 12.5px; color: #7d1018; }
+.site-natal .nt-menu-row { margin-top: 6px; }
+.site-natal .nt-menu-row b { font-size: 11.5px; font-weight: 500; }
+.site-natal .nt-seal { right: 10px; top: -18px; width: 66px; height: 66px; font-family: "Cinzel Variable", serif; font-size: 9.5px; }
+.site-natal .nt-footer { gap: 14px; padding: 20px 18px 22px; font-family: "Manrope Variable", sans-serif; }
+.site-natal .nt-footer .nt-socials a { width: 26px; height: 26px; background: none; border: 0; }
+.site-natal .nt-footer .nt-socials svg { width: 20px; height: 20px; }
+.site-natal .nt-footer .nt-socials + span { padding-left: 14px; border-left: 1px solid var(--nt-line); }
+.site-natal .nt-photo { top: 78px; height: 150px; }
+.site-natal .nt-photo-fade { background: linear-gradient(180deg, var(--s-bg) 0, transparent 30%, transparent 72%, var(--s-bg) 100%); }
+.site-natal .nt-hero-gap { height: 118px; }
+.site-natal .nt-link .nt-side:not(.cut) { width: 40%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); mask-image: linear-gradient(90deg, transparent, #000 35%); }
+.site-natal .nt-plain .nt-side:not(.cut) { -webkit-mask-image: none; mask-image: none; }
+.site-natal { min-height: 0; }
