@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { Act, ArrowRight, Img, Item, Lines, Pin, Socials, split, type SiteRender } from "./kit";
+import { Act, ArrowRight, Img, Item, Lines, Pin, Socials, isCutout, split, type SiteRender } from "./kit";
 import { textOn } from "../PremiumView";
 import { SocialIcon } from "../SocialIcon";
 
@@ -20,15 +20,7 @@ const Sprig = () => (
     <circle cx="14" cy="40" r="4.5" fill="#c22a2f" /><circle cx="24" cy="46" r="3.8" fill="#d8383c" /><circle cx="8" cy="47" r="3.2" fill="#b32328" />
   </svg>
 );
-const Bow = () => (
-  <svg className="nt-bow" viewBox="0 0 80 120" aria-hidden>
-    <path d="M38 34C20 14 4 10 3 26c-1 14 16 16 35 12z" fill="#b3202a" /><path d="M42 34C60 14 76 10 77 26c1 14-16 16-35 12z" fill="#c62a33" />
-    <path d="M38 34C24 20 10 16 8 26c0 8 14 10 30 10z" fill="#1f5a3a" opacity=".85" /><path d="M42 34C56 20 70 16 72 26c0 8-14 10-30 10z" fill="#23653f" opacity=".85" />
-    <path d="M36 40L14 108l12-6 6 12 10-70z" fill="#b3202a" /><path d="M44 40l22 62-11-4-5 12-12-68z" fill="#1f5a3a" />
-    <rect x="33" y="28" width="14" height="16" rx="5" fill="#d8343c" />
-    <circle cx="52" cy="62" r="4" fill="#c22a2f" /><circle cx="59" cy="68" r="3.2" fill="#d8383c" />
-  </svg>
-);
+
 
 // "Natal" — festive restaurant link-in-bio in the style of a snow-capped
 // Christmas card: deep-red patterned background, a food photo banner with the
@@ -53,18 +45,24 @@ export const natal: SiteRender = (c) => {
           <span className="nt-photo-fade" aria-hidden />
         </div>
         <div className="nt-hero-in">
-          <div className="nt-bar">
-            {c.hero.showName ? (
-              <div className="nt-brand">
-                {c.logo ? <Img src={c.logo} alt="" className="nt-logo" /> : <span className="nt-star">✦</span>}
-                <b>{c.brand}</b>
-              </div>
-            ) : (
-              <span />
-            )}
-            <Socials c={c} className="nt-socials" max={3} />
-          </div>
-          {c.hero.pill ? <p className="nt-tag">{c.hero.pill}</p> : null}
+          {c.hero.showName ? (
+            <div className="nt-brand">
+              {c.logo ? <Img src={c.logo} alt="" className="nt-logo" /> : <span className="nt-star">✦</span>}
+              <b>{c.brand}</b>
+              {c.brandSub ? <small>{c.brandSub}</small> : null}
+            </div>
+          ) : null}
+          <div className="nt-hero-gap" />
+          {c.hero.lines.length ? (
+            <h1 className="nt-script-line">
+              <Lines lines={c.hero.lines} accent="" />
+            </h1>
+          ) : null}
+          {c.hero.pill ? (
+            <p className="nt-tag">
+              {spk} {c.hero.pill} {spk}
+            </p>
+          ) : null}
           {c.strip.length ? (
             <div className="nt-chips" data-edit="premium:nav">
               {c.strip.map((word, i) => (
@@ -75,7 +73,6 @@ export const natal: SiteRender = (c) => {
               ))}
             </div>
           ) : null}
-          {c.hero.lines.length ? greet(c.hero.lines) : null}
           {c.hero.sub ? <p className="nt-sub">{c.hero.sub}</p> : null}
         </div>
       </div>
@@ -120,7 +117,7 @@ export const natal: SiteRender = (c) => {
               style={accent ? ({ "--nt-card": accent } as CSSProperties) : undefined}
             >
               {block.imageUrl ? (
-                <span className="nt-side">
+                <span className={`nt-side ${isCutout(block.imageUrl) ? "cut" : ""}`}>
                   <Img src={block.imageUrl} alt="" />
                 </span>
               ) : null}
@@ -154,7 +151,9 @@ export const natal: SiteRender = (c) => {
       c.catalog.items.length || c.catalog.title ? (
         <div className="nt-card nt-menu nt-on-light">
           <SnowCorner />
-          <Bow />
+          <span className="nt-bow">
+            <Img src="/assets/modelo-natal-laco-recorte.webp" alt="" />
+          </span>
           <span className="nt-seal" aria-hidden>
             <span>{c.brand}</span>
           </span>
@@ -248,7 +247,7 @@ export const natal: SiteRender = (c) => {
       ) : null,
     footer: (
       <div className="nt-footer">
-        <span className="nt-star">✦</span>
+        <Socials c={c} className="nt-socials" max={3} />
         <span>{c.footerText || `${c.brand} © ${new Date().getFullYear()}`}</span>
       </div>
     ),
