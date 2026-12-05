@@ -288,7 +288,7 @@ export const AVATAR_SHAPES = ["circle", "rounded", "square"] as const;
 export const SOCIAL_STYLES = ["icons", "pills"] as const;
 // The "site" family: full landing-style models that share the same parts and
 // editor (src/components/page-view/site). Each id is one visual design.
-export const SITE_DESIGNS = ["nautica", "neon", "morada", "reforma", "obra", "atelier", "forja", "rota", "patinha", "casapet", "vetta", "lume", "vigor", "aurea", "navalha"] as const;
+export const SITE_DESIGNS = ["natal", "nautica", "neon", "morada", "reforma", "obra", "atelier", "forja", "rota", "patinha", "casapet", "vetta", "lume", "vigor", "aurea", "navalha"] as const;
 // Vita premium designs: when set, the page is drawn by that template's own
 // layout (src/components/page-view/PremiumView.tsx) instead of the theme.
 export const PREMIUM_DESIGNS = ["", "authority", "spotlight", "ecosystem", "catalog", "experience", "store", "lookbook", "mosaic", "dropz", "promo", "menu", "bistro", "bar", "casa", "clinic", ...SITE_DESIGNS] as const;

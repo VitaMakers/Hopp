@@ -1,0 +1,62 @@
+import { link, product, slide, stats, WHATS, type SiteTemplate } from "./helpers";
+
+const A = "/assets/modelo-natal-";
+
+export const natalTemplate: SiteTemplate = {
+  design: "natal",
+  id: "site-natal",
+  name: "Natal",
+  category: "Datas",
+  description: "Modelo de Natal para restaurantes e lojas: fundo vermelho festivo, cartões com neve, letras de script, chips de 'aberto', reserva, delivery, WhatsApp, cardápio e como chegar. Sem pessoas — capa com prato ou mesa posta.",
+  theme: { background: "#5c1420", text: "#f6e7d6", accent: "#e3b45e" },
+  bio: "Ceias, encomendas e aquele clima de festa à mesa. Celebre o Natal com a gente.",
+  socials: [
+    { platform: "whatsapp", url: WHATS },
+    { platform: "instagram", url: "https://www.instagram.com/" },
+  ],
+  premium: {
+    tagline: "",
+    heroPill: "COZINHA ITALIANA · FESTAS 2026",
+    heading: "Feliz Natal",
+    heroSlides: slide(A + "prato.webp"),
+    benefits: ["Centro · Aberto até 23h", "Jardins · Aberto até 23h"],
+    featureLabel: "Sua mesa te espera",
+    featureTitle: "Reservar uma mesa",
+    contactLabel: "Reservar",
+    featureImageUrl: A + "mesa.webp",
+    featureUrl: WHATS,
+    hoursTitle: "Horários das festas",
+    hoursNote: "Reserve com antecedência para a ceia.",
+    hours: [
+      { label: "Ceia de Natal · 24/12", time: "18h–00h", highlight: true, closed: false },
+      { label: "Natal · 25/12", time: "12h–23h", highlight: false, closed: false },
+      { label: "Ano-novo · 31/12", time: "18h–01h", highlight: true, closed: false },
+    ],
+    catalogLabel: "Da nossa cozinha",
+    catalogTitle: "Cardápio de\nNatal",
+    sectionTitle: "Nossa casa",
+    aboutTitle: "Tradição italiana\ntodo Natal",
+    about: "Massas frescas, assados e sobremesas que reúnem a família à mesa. No Natal, a nossa casa é a sua.",
+    aboutImageUrl: A + "arvore.webp",
+    quote: "Buon Natale a tutti!",
+    credential: "Equipe da Cantina",
+    ctaTitle: "Buon Natale!",
+    ctaText: "Garanta a sua mesa ou a sua encomenda e celebre com a gente.",
+    ctaButton: "Reservar agora",
+    footer: "Cantina Bella · Feliz Natal",
+    partOrder: ["premium:hero", "premium:feature", "premium:links", "premium:catalog", "premium:hours", "premium:text", "premium:stats", "premium:nav", "premium:promo"],
+  },
+  blocks: () => [
+    link({ label: "Delivery", title: "Peça agora", subtitle: "Nossas massas em casa", accent: "#8a2230" }),
+    link({ label: "WhatsApp", title: "Fale com a gente", subtitle: "Dúvidas, encomendas e recados", accent: "#1f6b45" }),
+    link({ label: "Menu", title: "Cardápio da casa", subtitle: "Pratos e sobremesas de festa", accent: "#6a2440" }),
+    link({ label: "Endereço", title: "Como chegar", subtitle: "Centro e Jardins", accent: "#5a2730" }),
+    product({ label: "Clássico", title: "Panetone artesanal", description: "Receita da casa, frutas e chocolate.", price: "R$ 79", imageUrl: A + "bolo.webp" }),
+    product({ label: "Doce", title: "Sobremesas de festa", description: "Para a ceia ou de presente.", price: "R$ 45", imageUrl: A + "chocolate.webp" }),
+    stats([
+      ["20+", "anos de casa"],
+      ["2", "unidades"],
+      ["★ 4,9", "avaliações"],
+    ]),
+  ],
+};

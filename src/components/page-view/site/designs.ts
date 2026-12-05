@@ -9,6 +9,7 @@ import { forja } from "./forja";
 import { rota } from "./rota";
 import { patinha } from "./patinha";
 import { casapet } from "./casapet";
+import { natal } from "./natal";
 import { vetta } from "./vetta";
 import { lume } from "./lume";
 import { vigor } from "./vigor";
@@ -16,4 +17,4 @@ import { aurea } from "./aurea";
 import { navalha } from "./navalha";
 
 // Every design of the "site" family, by its theme.premium id.
-export const SITE_RENDERS: Record<string, SiteRender> = { nautica, neon, morada, reforma, obra, atelier, forja, rota, patinha, casapet, vetta, lume, vigor, aurea, navalha };
+export const SITE_RENDERS: Record<string, SiteRender> = { natal, nautica, neon, morada, reforma, obra, atelier, forja, rota, patinha, casapet, vetta, lume, vigor, aurea, navalha };

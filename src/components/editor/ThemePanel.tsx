@@ -98,6 +98,7 @@ const PREMIUM_NAMES: Record<Exclude<Theme["premium"], "">, string> = {
   bar: "Restaurante / Bar Noturno",
   casa: "Restaurante Elegante",
   clinic: "Clínica / Profissional de saúde",
+  natal: "Natal / Festas",
   nautica: "Náutica / Turismo",
   neon: "Neon / Agência",
   morada: "Morada / Imobiliária",

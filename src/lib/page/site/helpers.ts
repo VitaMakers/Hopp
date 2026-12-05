@@ -10,7 +10,7 @@ export function product(f: { title: string; price?: string; description?: string
   return { id: uid(), enabled: true, type: "product", payWithStripe: false, amountCents: 0, label: "", description: "", price: "", imageUrl: "", buttonText: "", url: WHATS, ...f };
 }
 
-export function link(f: { title: string; subtitle?: string; label?: string; imageUrl?: string; url?: string }): Block {
+export function link(f: { title: string; subtitle?: string; label?: string; imageUrl?: string; url?: string; accent?: string; icon?: string }): Block {
   return { id: uid(), enabled: true, type: "link", imageUrl: "", highlight: false, display: "button", label: "", subtitle: "", buttonText: "", accent: "", buttonColor: "", icon: "", bannerShade: true, imagePosY: 50, url: WHATS, ...f };
 }
 

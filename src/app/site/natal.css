@@ -1,0 +1,146 @@
+/* Natal — festive restaurant link-in-bio (deep red, snow-capped cards, script).
+   Colours derive from the three theme colours: --s-bg (fundo vermelho),
+   --s-text (creme), --s-accent (dourado). A fixed festive green is used for the
+   "open" dots and delivery/WhatsApp cards. */
+.site-natal {
+  font-family: "Fraunces Variable", "Playfair Display", Georgia, serif;
+  --nt-green: #2f8f57;
+  --nt-cream: var(--s-text);
+  --nt-mut: color-mix(in srgb, var(--s-text) 64%, var(--s-bg));
+  --nt-panel: color-mix(in srgb, #7a2230 62%, var(--s-bg));
+  --nt-line: color-mix(in srgb, var(--s-text) 16%, transparent);
+  background:
+    radial-gradient(circle at 15% 8%, color-mix(in srgb, var(--s-accent) 16%, transparent), transparent 42%),
+    radial-gradient(circle at 85% 22%, color-mix(in srgb, #7a2230 55%, transparent), transparent 46%),
+    var(--s-bg);
+  padding-bottom: 10px;
+}
+/* Faint sparkle field behind everything. */
+.site-natal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 14%, color-mix(in srgb, var(--s-accent) 70%, transparent), transparent),
+    radial-gradient(1.5px 1.5px at 78% 9%, color-mix(in srgb, var(--s-text) 60%, transparent), transparent),
+    radial-gradient(1.5px 1.5px at 40% 30%, color-mix(in srgb, var(--s-accent) 60%, transparent), transparent),
+    radial-gradient(1.5px 1.5px at 88% 52%, color-mix(in srgb, var(--s-text) 45%, transparent), transparent),
+    radial-gradient(1.5px 1.5px at 22% 64%, color-mix(in srgb, var(--s-accent) 55%, transparent), transparent),
+    radial-gradient(1.5px 1.5px at 66% 80%, color-mix(in srgb, var(--s-text) 45%, transparent), transparent);
+  opacity: 0.5;
+}
+.site-natal > * { position: relative; }
+
+/* ---- script + headings ---- */
+.site-natal .nt-script,
+.site-natal .nt-greet span,
+.site-natal .nt-greet.sm span { font-family: "Caveat", cursive; }
+.site-natal .nt-greet {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 10px 18px 2px;
+  color: var(--s-accent);
+  font-weight: 400;
+}
+.site-natal .nt-greet span { font-size: clamp(34px, 11cqi, 46px); font-weight: 700; line-height: 1; }
+.site-natal .nt-greet.sm span { font-size: 30px; }
+.site-natal .nt-spk { color: var(--s-accent); font-size: 14px; }
+
+/* ---- hero ---- */
+.site-natal .nt-hero { padding: 16px 16px 6px; text-align: center; }
+.site-natal .nt-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.site-natal .nt-brand { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; letter-spacing: 0.01em; }
+.site-natal .nt-logo { width: 30px; height: 30px; object-fit: contain; }
+.site-natal .nt-star { color: var(--s-accent); }
+.site-natal .nt-socials { display: flex; gap: 8px; }
+.site-natal .nt-socials a { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--nt-line); color: var(--s-text); }
+.site-natal .nt-socials svg { width: 16px; height: 16px; }
+.site-natal .nt-tag { margin: 14px 0 0; font-size: 11px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: color-mix(in srgb, var(--s-accent) 85%, var(--s-text)); }
+.site-natal .nt-photo { height: 210px; margin: 14px 2px 0; border-radius: 20px; overflow: hidden; border: 1px solid var(--nt-line); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.32); }
+.site-natal .nt-sub { margin: 14px 10px 0; font-size: 13.5px; line-height: 1.5; color: var(--nt-mut); font-family: "Fraunces Variable", serif; }
+.site-natal .nt-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.site-natal .nt-chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--nt-line); background: color-mix(in srgb, var(--s-text) 6%, transparent); font-size: 12px; font-weight: 500; }
+.site-natal .nt-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--nt-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--nt-green) 30%, transparent); }
+
+/* ---- the snow cap ---- */
+.site-natal .nt-card { position: relative; margin: 26px 16px 0; border-radius: 22px; background: var(--nt-card, var(--nt-panel)); border: 1px solid var(--nt-line); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28); }
+.site-natal .nt-snow { position: absolute; top: -11px; left: -1px; right: -1px; height: 20px; background: #fff; border-radius: 20px 20px 7px 7px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18); }
+.site-natal .nt-snow::after { content: ""; position: absolute; top: 100%; left: 6px; right: 6px; height: 9px; background-image: radial-gradient(circle at 9px 0, #fff 8.5px, transparent 9.5px); background-size: 18px 9px; background-repeat: repeat-x; }
+
+/* ---- reserve card ---- */
+.site-natal .nt-reserve { display: flex; align-items: stretch; gap: 10px; padding: 26px 8px 16px 18px; overflow: hidden; background: linear-gradient(135deg, color-mix(in srgb, #8a2636 70%, var(--s-bg)), var(--nt-panel)); }
+.site-natal .nt-reserve-body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; flex: 1; min-width: 0; z-index: 1; }
+.site-natal .nt-reserve-body small { font-family: "Caveat", cursive; font-size: 19px; color: var(--s-accent); }
+.site-natal .nt-reserve-body b { font-size: 25px; font-weight: 600; line-height: 1.05; letter-spacing: -0.01em; }
+.site-natal .nt-reserve-img { width: 118px; flex: none; border-radius: 16px; overflow: hidden; align-self: center; border: 2px solid color-mix(in srgb, var(--s-accent) 40%, transparent); }
+.site-natal .nt-reserve-img span, .site-natal .nt-reserve-img { height: 118px; }
+
+/* ---- buttons ---- */
+.site-natal .nt-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 10px 18px; border-radius: 999px; background: var(--s-accent); color: #2a140a; font-family: "Fraunces Variable", serif; font-size: 13.5px; font-weight: 600; }
+.site-natal .nt-btn.solid { background: var(--s-accent); }
+.site-natal .nt-btn svg { width: 1em; height: 1em; }
+
+/* ---- action link cards ---- */
+.site-natal .nt-links { display: flex; flex-direction: column; }
+.site-natal .nt-link { display: flex; align-items: center; gap: 14px; padding: 20px 16px 16px; }
+.site-natal .nt-link-ic { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; flex: none; border-radius: 14px; overflow: hidden; background: color-mix(in srgb, var(--s-text) 10%, transparent); color: var(--s-accent); font-size: 22px; }
+.site-natal .nt-link-ic img { width: 100%; height: 100%; object-fit: cover; }
+.site-natal .nt-link-txt { min-width: 0; }
+.site-natal .nt-link-txt em { display: block; font-style: normal; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--nt-mut); margin-bottom: 2px; }
+.site-natal .nt-link-txt b { display: flex; align-items: center; gap: 7px; font-size: 19px; font-weight: 600; line-height: 1.1; }
+.site-natal .nt-link-txt b svg { width: 16px; height: 16px; color: var(--s-accent); }
+.site-natal .nt-link-txt small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--nt-mut); font-family: "Fraunces Variable", serif; }
+.site-natal .nt-link-star { background: color-mix(in srgb, var(--s-accent) 20%, transparent); }
+
+/* ---- hours ---- */
+.site-natal .nt-hours { padding: 26px 16px 16px; }
+.site-natal .nt-h { font-size: 20px; font-weight: 600; }
+.site-natal .nt-note { margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--nt-mut); font-family: "Fraunces Variable", serif; }
+.site-natal .nt-hours-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.site-natal .nt-hrow { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1px solid var(--nt-line); border-radius: 14px; font-size: 14px; }
+.site-natal .nt-hrow svg { width: 17px; height: 17px; color: var(--s-accent); flex: none; }
+.site-natal .nt-hrow b { font-weight: 600; }
+.site-natal .nt-hrow span { margin-left: auto; font-size: 12px; color: var(--nt-mut); }
+.site-natal .nt-hrow.on { background: color-mix(in srgb, var(--s-accent) 16%, transparent); border-color: color-mix(in srgb, var(--s-accent) 40%, transparent); }
+.site-natal .nt-hrow.off { opacity: 0.5; }
+
+/* ---- menu dishes ---- */
+.site-natal .nt-menu { padding: 30px 16px 6px; text-align: center; }
+.site-natal .nt-eye { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--nt-mut); }
+.site-natal .nt-h2 { margin-top: 6px; font-size: 24px; font-weight: 600; line-height: 1.1; }
+.site-natal .nt-h2 .nt-script { display: inline; color: var(--s-accent); font-size: 1.25em; }
+.site-natal .nt-dishes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; text-align: left; }
+.site-natal .nt-dish { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: var(--nt-panel); border: 1px solid var(--nt-line); }
+.site-natal .nt-dish-img, .site-natal .nt-dish-img span { display: block; height: 104px; }
+.site-natal .nt-dish-body { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 12px; }
+.site-natal .nt-dish-body em { font-style: normal; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--s-accent); }
+.site-natal .nt-dish-body b { font-size: 14px; font-weight: 600; line-height: 1.15; }
+.site-natal .nt-dish-body small { font-size: 11px; color: var(--nt-mut); font-family: "Fraunces Variable", serif; line-height: 1.35; }
+.site-natal .nt-dish-body strong { margin-top: 2px; font-size: 14px; color: var(--s-accent); }
+
+/* ---- about ---- */
+.site-natal .nt-about { padding: 30px 18px 6px; text-align: center; }
+.site-natal .nt-about-img, .site-natal .nt-about-img span { display: block; height: 180px; }
+.site-natal .nt-about-img { border-radius: 18px; overflow: hidden; margin-bottom: 16px; border: 1px solid var(--nt-line); }
+.site-natal .nt-about blockquote { margin: 14px 0 0; font-family: "Caveat", cursive; font-size: 22px; color: var(--s-accent); line-height: 1.2; }
+.site-natal .nt-about cite { display: block; margin-top: 6px; font-style: normal; font-size: 12px; color: var(--nt-mut); font-family: "Fraunces Variable", serif; }
+
+/* ---- stats ---- */
+.site-natal .nt-stats { display: flex; margin: 26px 16px 0; padding: 18px 8px; border: 1px solid var(--nt-line); border-radius: 20px; }
+.site-natal .nt-stats > div { flex: 1; text-align: center; padding: 0 8px; }
+.site-natal .nt-stats > div + div { border-left: 1px solid var(--nt-line); }
+.site-natal .nt-stats b { display: block; font-size: 26px; font-weight: 600; color: var(--s-accent); }
+.site-natal .nt-stats span { font-size: 11px; color: var(--nt-mut); }
+
+/* ---- categories ---- */
+.site-natal .nt-navrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 20px 16px 0; }
+.site-natal .nt-navchip { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--nt-line); font-size: 13px; }
+.site-natal .nt-navchip.on { background: var(--s-accent); color: #2a140a; border-color: var(--s-accent); font-weight: 600; }
+
+/* ---- final + footer ---- */
+.site-natal .nt-final { padding: 28px 18px 22px; text-align: center; }
+.site-natal .nt-final .nt-btn { margin-top: 12px; }
+.site-natal .nt-footer { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 22px 18px; color: var(--nt-mut); font-size: 12px; }
