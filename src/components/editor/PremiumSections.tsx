@@ -106,6 +106,9 @@ export function getPremiumSections(design: Design): PremiumSection[] {
         { id: "premium:promo", label: "Tarja e botão de reserva" },
         { id: "premium:nav", label: "Rodapé (links)" },
       ];
+    case "natalarte":
+      // The page is one finished artwork; its buttons are the Link blocks.
+      return [COLORS, { id: "premium:hero", label: "Arte da página" }];
     default:
       if (isSite(design)) return [COLORS, ...SITE_SECTIONS];
       // store, lookbook, mosaic, dropz, promo
@@ -130,6 +133,7 @@ const HIDEABLE: Record<string, string[]> = {
 };
 
 for (const design of SITE_DESIGNS) HIDEABLE[design] = SITE_SECTIONS.map((sec) => sec.id);
+HIDEABLE.natalarte = [];
 
 // Designs whose page render reads premium.partOrder, so their parts can be
 // dragged to reorder in the editor. Others keep their fixed layout.
@@ -138,6 +142,7 @@ const REORDERABLE_DESIGNS: string[] = ["bar", "clinic", ...SITE_DESIGNS];
 // A short line shown under the card title while it is collapsed.
 export function premiumSectionSummary(id: string, doc: PageDoc): string {
   const p = doc.premium;
+  if (doc.theme.premium === "natalarte") return id === "premium:hero" ? "Imagem inteira com os botões clicáveis" : "";
   if (isSite(doc.theme.premium)) {
     const count = (type: string) => doc.blocks.filter((b) => b.type === type && b.enabled).length;
     switch (id) {
@@ -1056,6 +1061,19 @@ export function PremiumSectionBody({ id, doc, onChange, plan }: { id: string; do
   const setTheme = (patch: Patch<Theme>) => onChange((d) => ({ ...d, theme: applyPatch(d.theme, patch) }));
   const setPremium = (patch: Patch<PageDoc["premium"]>) => onChange((d) => ({ ...d, premium: applyPatch(d.premium, patch) }));
 
+  if (design === "natalarte" && id === "premium:hero") {
+    const art = doc.premium.heroSlides[0]?.imageUrl ?? "";
+    const setArt = (imageUrl: string) =>
+      setPremium((cur) => ({ heroSlides: cur.heroSlides.length ? cur.heroSlides.map((sl, i) => (i === 0 ? { ...sl, imageUrl } : sl)) : [{ imageUrl, headline: "", productLabel: "", productName: "", priceFrom: "", price: "", url: "" }] }));
+    return (
+      <div className="flex flex-col gap-3">
+        <TextField label="Arte da página (link ou envie)" type="url" value={art} placeholder="https://..." onChange={setArt} />
+        <UploadButton label="Enviar arte" onUploaded={setArt} />
+        <p className="text-xs text-stone-500">A página mostra esta imagem inteira. Os textos e fotos fazem parte dela; para mudar, envie outra arte no mesmo formato (os botões nas mesmas posições).</p>
+        <p className="text-xs text-stone-500">Cada botão da arte é um bloco Link (em Blocos, logo abaixo), nesta ordem: Reserva, Delivery, WhatsApp, Cardápio e Localização. Troque o link de cada um. O ícone do rodapé abre a primeira rede social do Perfil.</p>
+      </div>
+    );
+  }
   if (isSite(design) && id !== "premium:colors") return <SiteFields id={id} doc={doc} onChange={onChange} setPremium={setPremium} />;
   if (design === "clinic" && id !== "premium:colors") return <ClinicFields id={id} doc={doc} onChange={onChange} setPremium={setPremium} />;
   switch (id) {

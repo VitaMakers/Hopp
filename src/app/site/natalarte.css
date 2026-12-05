@@ -1,0 +1,8 @@
+/* Natal — arte pronta: the artwork fills the page; links are invisible areas. */
+.site-natalarte { min-height: 0; }
+.site-natalarte .nx-art { position: relative; line-height: 0; }
+.site-natalarte .nx-art > img { width: 100%; height: auto; object-fit: contain; }
+.site-natalarte .nx-hot { position: absolute; display: block; border-radius: 14px; }
+.site-natalarte .nx-hot span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.site-natalarte .nx-hot:active { background: rgba(255, 255, 255, 0.12); }
+.site-natalarte .nx-hot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
