@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { cancelSubscriptionAtPeriodEnd } from "@/lib/payments/billing";
+import { cancelSubscriptionAtPeriodEnd, subscriptionBelongsTo } from "@/lib/payments/billing";
 import { isAdmin } from "@/lib/admin";
 import { rateLimit } from "@/lib/rate-limit";
 import { siteOrigin } from "@/lib/request";
@@ -66,8 +66,12 @@ export async function detachClient(clientId: string, _prev: DetachState, form: F
   let billing = false;
   if (current?.stripe_subscription_id) {
     try {
-      await cancelSubscriptionAtPeriodEnd(current.stripe_subscription_id);
-      billing = true;
+      // Only end a subscription this account actually pays for; a lingering id
+      // from a previous owner is left untouched (never cancel foreign billing).
+      if (await subscriptionBelongsTo(current.stripe_subscription_id, accountId)) {
+        await cancelSubscriptionAtPeriodEnd(current.stripe_subscription_id);
+        billing = true;
+      }
     } catch (error) {
       console.error("detach cancel failed", error);
       return { error: "Não conseguimos encerrar a cobrança deste cliente no Stripe, então ele não foi transferido. Tente de novo em instantes." };

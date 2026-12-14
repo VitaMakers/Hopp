@@ -92,6 +92,19 @@ export function AuthForm({ initialMode, linkFailed = false }: { initialMode: "si
         >
           {pending ? "Aguarde..." : mode === "signin" ? "Entrar" : "Criar conta grátis"}
         </button>
+        {mode === "signup" ? (
+          <p className="text-center text-[12px] leading-relaxed text-stone-500">
+            Ao criar sua conta, você concorda com os{" "}
+            <Link href="/termos" target="_blank" className="underline underline-offset-2 hover:text-stone-700">
+              Termos de Uso
+            </Link>{" "}
+            e a{" "}
+            <Link href="/privacidade" target="_blank" className="underline underline-offset-2 hover:text-stone-700">
+              Política de Privacidade
+            </Link>
+            .
+          </p>
+        ) : null}
       </form>
 
       <div className="mt-7 border-t border-[#EFEDE7] pt-5 text-center text-sm text-stone-600">
