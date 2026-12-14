@@ -7,7 +7,7 @@ import { isAdmin } from "@/lib/admin";
 import { detachDomain } from "@/lib/domains";
 import { handleError, normalizeHandle } from "@/lib/handles";
 import { defaultPageDoc } from "@/lib/page/catalog";
-import { cancelSubscriptionAtPeriodEnd, cancelSubscriptionNow } from "@/lib/payments/billing";
+import { cancelSubscriptionAtPeriodEnd, cancelSubscriptionNow, subscriptionBelongsTo } from "@/lib/payments/billing";
 import { TEMPLATES } from "@/lib/page/templates";
 import { createAdminClient, requireUser } from "@/lib/supabase/server";
 import { CLIENT_COOKIE, getOwner } from "../context";
@@ -104,7 +104,11 @@ export async function deleteClient(
   const { data } = await admin.from("profiles").select("stripe_subscription_id, custom_domain").eq("id", clientId).maybeSingle();
   if (data?.stripe_subscription_id) {
     try {
-      await cancelSubscriptionNow(data.stripe_subscription_id);
+      // Only cancel a subscription this account actually pays for; after a
+      // client transfer the row can still carry the previous owner's id.
+      if (await subscriptionBelongsTo(data.stripe_subscription_id, accountId)) {
+        await cancelSubscriptionNow(data.stripe_subscription_id);
+      }
     } catch (error) {
       console.error("cancel subscription on delete failed", error);
       return { error: "Não conseguimos cancelar a assinatura deste cliente no Stripe, então nada foi excluído. Tente de novo em instantes." };
@@ -132,20 +136,24 @@ export async function deleteClient(
 // client keeps its plan until then; Stripe's "subscription deleted" webhook
 // drops it to Grátis. If Stripe refuses, nothing changes and the owner is told.
 export async function cancelClientSubscription(clientId: string) {
-  const { clients } = await getOwner();
+  const { clients, accountId } = await getOwner();
   if (!clients.find((c) => c.id === clientId)) redirect("/dashboard/clientes");
   const admin = createAdminClient();
   const { data } = await admin.from("profiles").select("stripe_subscription_id").eq("id", clientId).maybeSingle();
-  if (data?.stripe_subscription_id) {
-    try {
-      await cancelSubscriptionAtPeriodEnd(data.stripe_subscription_id);
-    } catch (error) {
-      console.error("cancel subscription failed", error);
-      redirect("/dashboard/clientes?erro=cancelamento");
+  const subId = data?.stripe_subscription_id ?? null;
+  try {
+    // Only end a subscription this account actually pays for. If none is on
+    // file, it was set by hand, or it still belongs to a previous owner after
+    // a transfer, just drop the client to Grátis and detach the local row
+    // from any foreign subscription — never touch another account's billing.
+    if (subId && (await subscriptionBelongsTo(subId, accountId))) {
+      await cancelSubscriptionAtPeriodEnd(subId);
+    } else {
+      await admin.from("profiles").update({ plan: "free", stripe_subscription_id: null }).eq("id", clientId);
     }
-  } else {
-    // No subscription on file (e.g. a plan set by hand): just go back to Grátis.
-    await admin.from("profiles").update({ plan: "free" }).eq("id", clientId);
+  } catch (error) {
+    console.error("cancel subscription failed", error);
+    redirect("/dashboard/clientes?erro=cancelamento");
   }
   revalidatePath("/dashboard/clientes");
   redirect("/dashboard/clientes?cancelado=agendado");
