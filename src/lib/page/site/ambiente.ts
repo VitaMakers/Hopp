@@ -1,4 +1,4 @@
-import { link, photo, product, slide, stats, WHATS, type SiteTemplate } from "./helpers";
+import { link, product, slide, stats, WHATS, type SiteTemplate } from "./helpers";
 
 export const ambienteTemplate: SiteTemplate = {
   design: "ambiente",
@@ -20,13 +20,13 @@ export const ambienteTemplate: SiteTemplate = {
     promoUrl: WHATS,
     siteLabel: "Agendar consultoria",
     siteUrl: WHATS,
-    heroSlides: slide("/assets/modelo-poltrona-recorte.webp"),
+    heroSlides: slide("/assets/modelo-ambiente-chair.webp"),
     linksLabel: "",
     linksTitle: "Espaços desenhados\npara o seu jeito de viver",
     sectionTitle: "Nosso impacto",
     aboutTitle: "Já criamos mais de\n700 projetos únicos",
     about: "Cada projeto reflete nossa paixão por um design cuidadoso, funcional e atemporal, para casas e empresas.",
-    aboutImageUrl: photo("1618221195710-dd6b41faaea6", 800),
+    aboutImageUrl: "/assets/modelo-ambiente-studio.webp",
     quote: "Marina Prado",
     credential: "Fundadora e designer",
     catalogLabel: "Nosso trabalho",
@@ -36,7 +36,7 @@ export const ambienteTemplate: SiteTemplate = {
     featureLabel: "Diferenciais",
     featureTitle: "Por que\nescolher a gente?",
     promoNote: "Ambientes elegantes e funcionais, do projeto à entrega, com atenção ao detalhe.",
-    featureImageUrl: photo("1600585154340-be6161a56a0c", 900),
+    featureImageUrl: "/assets/modelo-ambiente-why.webp",
     contactLabel: "Falar com um designer",
     featureUrl: WHATS,
     hoursTitle: "Sobre nós",
@@ -44,14 +44,14 @@ export const ambienteTemplate: SiteTemplate = {
     hours: [
       { label: "Anos de experiência: histórico comprovado em interiores e planejamento.", time: "12+", highlight: false, closed: false },
       { label: "Pessoas no time: designers, arquitetos e especialistas em obra.", time: "80+", highlight: false, closed: false },
-      { label: "Clientes felizes: famílias e empresas que confiam no nosso trabalho.", time: "3 mil+", highlight: false, closed: false },
+      { label: "Clientes felizes: famílias e empresas que confiam no nosso trabalho.", time: "3K+", highlight: false, closed: false },
     ],
     navTitle: "",
     navLinks: [],
     benefits: [],
-    ctaTitle: "Vamos criar\no seu espaço?",
-    ctaText: "Conte o que você imagina e receba uma proposta sob medida para a sua casa ou empresa.",
-    ctaButton: "Pedir orçamento",
+    ctaTitle: "",
+    ctaText: "",
+    ctaButton: "",
     partOrder: ["premium:hero", "premium:links", "premium:text", "premium:stats", "premium:catalog", "premium:feature", "premium:hours", "premium:nav", "premium:promo"],
   },
   blocks: () => [
@@ -64,9 +64,9 @@ export const ambienteTemplate: SiteTemplate = {
       ["12+", "Designers especialistas"],
       ["10+", "Prêmios do setor"],
     ]),
-    product({ title: "Casa de família moderna", label: "Interior residencial", buttonText: "Ver projeto", imageUrl: photo("1616486338812-3dadae4b4ace", 800) }),
-    product({ title: "Suíte de luxo", label: "Interior residencial", buttonText: "Ver projeto", imageUrl: photo("1616594039964-ae9021a400a0", 800) }),
-    product({ title: "Sala de jantar contemporânea", label: "Interior residencial", buttonText: "Ver projeto", imageUrl: photo("1617806118233-18e1de247200", 800) }),
-    product({ title: "Escritório corporativo", label: "Interior comercial", buttonText: "Ver projeto", imageUrl: photo("1497366216548-37526070297c", 800) }),
+    product({ title: "Casa de família moderna", label: "Interior residencial", buttonText: "Ver projeto", imageUrl: "/assets/modelo-ambiente-pj1.webp" }),
+    product({ title: "Suíte de luxo", label: "Interior residencial", buttonText: "Ver projeto", imageUrl: "/assets/modelo-ambiente-pj2.webp" }),
+    product({ title: "Sala de jantar contemporânea", label: "Interior residencial", buttonText: "Ver projeto", imageUrl: "/assets/modelo-ambiente-pj3.webp" }),
+    product({ title: "Escritório corporativo", label: "Interior comercial", buttonText: "Ver projeto", imageUrl: "/assets/modelo-ambiente-pj4.webp" }),
   ],
 };

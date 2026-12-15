@@ -851,6 +851,9 @@ function ClinicFields({ id, doc, onChange, setPremium }: { id: string; doc: Page
   );
 }
 
+// Designs whose highlight part draws a second picture.
+const SITE_SECOND_IMAGE = ["pele", "arena", "ambiente"];
+
 // Editing controls of the "site" family: one card per part, the same for
 // every design of the family. An empty field simply isn't drawn on the page.
 function SiteFields({ id, doc, onChange, setPremium }: { id: string; doc: PageDoc; onChange: DocChange; setPremium: (patch: Patch<PageDoc["premium"]>) => void }) {
@@ -979,10 +982,30 @@ function SiteFields({ id, doc, onChange, setPremium }: { id: string; doc: PageDo
   }
 
   if (id === "premium:feature") {
+    // The third picture lives in the second cover slide (the site family only shows the first one on the cover).
+    const blank = { imageUrl: "", headline: "", productLabel: "", productName: "", priceFrom: "", price: "", url: "" };
+    const setThirdImage = (imageUrl: string) =>
+      setPremium((cur) => {
+        const slides = cur.heroSlides.length ? [...cur.heroSlides] : [blank];
+        slides[1] = { ...(slides[1] ?? blank), imageUrl };
+        return { heroSlides: slides };
+      });
     return (
       <div className="flex flex-col gap-3">
         <TextField label="Imagem (link ou envie)" type="url" value={p.featureImageUrl} placeholder="https://..." onChange={(featureImageUrl) => setPremium({ featureImageUrl })} />
         <UploadButton label="Enviar imagem" onUploaded={(featureImageUrl) => setPremium({ featureImageUrl })} />
+        {SITE_SECOND_IMAGE.includes(doc.theme.premium ?? "") ? (
+          <>
+            <TextField label="Segunda imagem (link ou envie)" type="url" value={p.sizeImageUrl} placeholder="https://..." onChange={(sizeImageUrl) => setPremium({ sizeImageUrl })} />
+            <UploadButton label="Enviar segunda imagem" onUploaded={(sizeImageUrl) => setPremium({ sizeImageUrl })} />
+            {doc.theme.premium === "arena" ? (
+              <>
+                <TextField label="Terceira imagem (link ou envie)" type="url" value={p.heroSlides[1]?.imageUrl ?? ""} placeholder="https://..." onChange={setThirdImage} />
+                <UploadButton label="Enviar terceira imagem" onUploaded={setThirdImage} />
+              </>
+            ) : null}
+          </>
+        ) : null}
         <div className="grid grid-cols-2 gap-3">
           <TextField label="Etiqueta pequena" value={p.promoBadge} maxLength={80} onChange={(promoBadge) => setPremium({ promoBadge })} />
           <TextField label="Número grande (ex.: 20% Off)" value={p.promoDiscount} maxLength={20} onChange={(promoDiscount) => setPremium({ promoDiscount })} />

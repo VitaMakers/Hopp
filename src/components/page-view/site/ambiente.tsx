@@ -49,25 +49,25 @@ export const ambiente: SiteRender = (c) => {
               <Img src={c.hero.photo} alt={c.brand} style={c.hero.cutout ? undefined : c.hero.photoStyle} />
             </div>
           ) : null}
-        </div>
-        <div className="am-intro">
-          {c.hero.pill ? <span className="am-tag">{c.hero.pill}</span> : null}
-          {c.hero.lines.length ? (
-            <h1 className="am-title">
-              <Lines lines={c.hero.lines} accent="" />
-            </h1>
-          ) : null}
-          {c.hero.sub ? <p className="am-sub">{c.hero.sub}</p> : null}
-          {c.hero.cta.label || c.hero.cta2.label ? (
-            <div className="am-btns">
-              <Act c={c} to={c.hero.cta} id="cta" className="am-btn">
-                {c.hero.cta.label} <ArrowRight />
-              </Act>
-              <Act c={c} to={c.hero.cta2} id="cta2" className="am-btn line">
-                {c.hero.cta2.label} <ArrowRight />
-              </Act>
-            </div>
-          ) : null}
+          <div className="am-intro">
+            {c.hero.pill ? <span className="am-tag">{c.hero.pill}</span> : null}
+            {c.hero.lines.length ? (
+              <h1 className="am-title">
+                <Lines lines={c.hero.lines} accent="" />
+              </h1>
+            ) : null}
+            {c.hero.sub ? <p className="am-sub">{c.hero.sub}</p> : null}
+            {c.hero.cta.label || c.hero.cta2.label ? (
+              <div className="am-btns">
+                <Act c={c} to={c.hero.cta} id="cta" className="am-btn">
+                  {c.hero.cta.label} <ArrowRight />
+                </Act>
+                <Act c={c} to={c.hero.cta2} id="cta2" className="am-btn line">
+                  {c.hero.cta2.label} <ArrowRight />
+                </Act>
+              </div>
+            ) : null}
+          </div>
         </div>
       </div>
     ),
@@ -260,7 +260,7 @@ export const ambiente: SiteRender = (c) => {
         </div>
       ) : null,
     footer: (
-      <div className="am-footer">
+      <div className={`am-footer ${c.doc.theme.accent.toLowerCase() === "#855339" ? "" : "recolor"}`}>
         <div className="am-brand">
           {c.logo ? <Img src={c.logo} alt="" className="am-logo" /> : <House />}
           <b>{c.brand}</b>

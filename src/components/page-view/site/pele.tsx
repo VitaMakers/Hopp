@@ -67,7 +67,6 @@ export const pele: SiteRender = (c) => {
                   <i>
                     <Play />
                   </i>
-                  <span>{c.hero.cta2.label}</span>
                 </Act>
               </div>
             ) : null}
@@ -87,26 +86,50 @@ export const pele: SiteRender = (c) => {
                   <Lines lines={split(c.feature.title)} accent="" />
                 </h2>
               ) : null}
-              {c.feature.big || c.feature.label ? (
+              {c.feature.big || c.feature.label || c.hero.card.price ? (
                 <div className="pl-res-n">
-                  {c.feature.big ? <b>{c.feature.big}</b> : null}
-                  {c.feature.label ? <small>{c.feature.label}</small> : null}
+                  {c.feature.big || c.feature.label ? (
+                    <div>
+                      {c.feature.big ? <b>{c.feature.big}</b> : null}
+                      {c.feature.label ? <small>{c.feature.label}</small> : null}
+                    </div>
+                  ) : null}
+                  {c.hero.card.price || c.hero.card.label ? (
+                    <div>
+                      {c.hero.card.price ? <b>{c.hero.card.price}</b> : null}
+                      {c.hero.card.label ? <small>{c.hero.card.label}</small> : null}
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
             </div>
           ) : null}
           {c.feature.image || c.feature.text ? (
             <div className="pl-tex">
-              <Img src={c.feature.image} alt="" />
+              <i>
+                <svg {...line}>{BENEFIT_ICONS[3]}</svg>
+              </i>
+              {c.feature.image ? (
+                <span>
+                  <Img src={c.feature.image} alt="" />
+                </span>
+              ) : null}
               {c.feature.text ? (
                 <b>
                   <Lines lines={split(c.feature.text)} accent="" />
                 </b>
               ) : null}
+              {c.hero.card.name ? <small>{c.hero.card.name}</small> : null}
             </div>
           ) : null}
-          {c.strip.length || c.feature.button ? (
-            <div className="pl-ben">
+          {c.strip.length || c.feature.button || c.feature.image2 ? (
+            <div className={`pl-ben ${c.feature.image2 ? "pic" : ""}`}>
+              {c.feature.image2 ? (
+                <em>
+                  <Img src={c.feature.image2} alt="" />
+                </em>
+              ) : null}
+              <div>
               {c.strip.map((word, i) => (
                 <span key={i}>
                   <i>
@@ -118,6 +141,7 @@ export const pele: SiteRender = (c) => {
               <Act c={c} to={{ label: c.feature.button, href: c.feature.href }} id="feature" className="pl-btn sm">
                 {c.feature.button} <ArrowRight />
               </Act>
+              </div>
             </div>
           ) : null}
         </div>
@@ -132,21 +156,6 @@ export const pele: SiteRender = (c) => {
             </h2>
           ) : null}
           {c.about.body ? <p className="pl-p">{c.about.body}</p> : null}
-          {c.about.image || c.about.quote ? (
-            <div className="pl-quote">
-              {c.about.quote ? (
-                <p>
-                  <Lines lines={split(c.about.quote)} accent="it" />
-                </p>
-              ) : null}
-              {c.about.image ? (
-                <span>
-                  <Img src={c.about.image} alt="" />
-                </span>
-              ) : null}
-              {c.about.author ? <small>{c.about.author}</small> : null}
-            </div>
-          ) : null}
         </div>
       ) : null,
     stats: c.stats.length ? (
@@ -217,6 +226,22 @@ export const pele: SiteRender = (c) => {
     catalog:
       items.length || c.catalog.title ? (
         <div className="pl-sec">
+          {!c.hidden("premium:text") && (c.about.image || c.about.quote) ? (
+            <div className="pl-quote" data-edit="premium:text">
+              <u>{c.brand}</u>
+              {c.about.quote ? (
+                <p>
+                  <Lines lines={split(c.about.quote)} accent="it" />
+                </p>
+              ) : null}
+              {c.about.image ? (
+                <span>
+                  <Img src={c.about.image} alt="" />
+                </span>
+              ) : null}
+              {c.about.author ? <small>{c.about.author}</small> : null}
+            </div>
+          ) : null}
           {c.catalog.label ? <span className="pl-label">{c.catalog.label}</span> : null}
           {c.catalog.title ? (
             <h2 className="pl-h serif">
@@ -276,7 +301,7 @@ export const pele: SiteRender = (c) => {
         </div>
       ) : null,
     footer: (
-      <div className="pl-footer">
+      <div className={`pl-footer ${c.doc.theme.accent.toLowerCase() === "#a5121f" ? "" : "recolor"}`}>
         <div className="pl-brand">
           {c.logo ? <Img src={c.logo} alt="" className="pl-logo" /> : <Flower />}
           <b>{c.brand}</b>

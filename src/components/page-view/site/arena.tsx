@@ -17,6 +17,12 @@ const STEP_ICONS = [
   <path key="c" d="M5 19c0-4 3-9 9-12 2 0 5 0 5 0s0 3 0 5c-3 6-8 9-12 9zM9 15l-4 4M14.500 9.500h.010" />,
 ];
 
+const PERK_ICONS = [
+  <path key="a" d="M3 12h18M6 8v8M18 8v8M3.500 10v4M20.500 10v4" />,
+  <path key="b" d="M12 20c-4 0-7-2.500-8-6 2.500 0 4.500 1 5.500 2.500C9 13 10 9 12 6c2 3 3 7 2.500 10.500C15.500 15 17.500 14 20 14c-1 3.500-4 6-8 6z" />,
+  <path key="c" d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.500 19c0-3 2.500-5 5.500-5s5.500 2 5.500 5M16 11a2.500 2.500 0 1 0 0-5M17 14c2.200.400 3.500 2.200 3.500 5" />,
+];
+
 // "Arena" — fitness club, dark crimson cover over a light page. Reference: a
 // gym landing (giant brand word on the cover photo with the numbers at the
 // right, centred manifesto, class cards with price, facilities, steps).
@@ -177,11 +183,23 @@ export const arena: SiteRender = (c) => {
             </h2>
           ) : null}
           {c.feature.text ? <p className="ar-p">{c.feature.text}</p> : null}
-          {c.feature.image ? (
-            <div className="ar-wide ar-tint">
-              <Img src={c.feature.image} alt={c.feature.title} />
-              {c.feature.tag ? <span>{c.feature.tag}</span> : null}
-              {c.feature.big ? <b>{c.feature.big}</b> : null}
+          {c.feature.image || c.feature.image2 || c.feature.image3 ? (
+            <div className="ar-thumbs">
+              {[c.feature.image, c.feature.image2, c.feature.image3].filter(Boolean).map((src, i) => (
+                <span key={i} className="ar-tint">
+                  <Img src={src} alt="" />
+                </span>
+              ))}
+            </div>
+          ) : null}
+          {c.chips.length && !c.hidden("premium:nav") ? (
+            <div className="ar-perks" data-edit="premium:nav">
+              {c.chips.map((chip, i) => (
+                <Act key={i} c={c} to={chip} id={`chip-${i}`}>
+                  <svg {...line}>{PERK_ICONS[i % PERK_ICONS.length]}</svg>
+                  <span>{chip.label}</span>
+                </Act>
+              ))}
             </div>
           ) : null}
           <Act c={c} to={{ label: c.feature.button, href: c.feature.href }} id="feature" className="ar-btn line">
@@ -262,16 +280,8 @@ export const arena: SiteRender = (c) => {
           ) : null}
         </div>
       ) : null,
-    nav: c.chips.length ? (
-      <div className="ar-sec">
-        {c.chipsTitle ? <h2 className="ar-h sm">{c.chipsTitle}</h2> : null}
-        <div className="ar-chips">
-          {c.chips.map((chip, i) => (
-            <Act key={i} c={c} to={chip} id={`chip-${i}`} className={i === 0 ? "on" : undefined} />
-          ))}
-        </div>
-      </div>
-    ) : null,
+    // The short categories are drawn inside the structure part (icons under the photos).
+    nav: null,
     promo:
       c.final.title || c.final.button ? (
         <div className="ar-final">
@@ -290,7 +300,7 @@ export const arena: SiteRender = (c) => {
         </div>
       ) : null,
     footer: (
-      <div className="ar-footer">
+      <div className={`ar-footer ${c.doc.theme.accent.toLowerCase() === "#a01624" ? "" : "recolor"}`}>
         <div className="ar-brand">
           {c.logo ? <Img src={c.logo} alt="" className="ar-logo" /> : <Mark />}
           <span>
