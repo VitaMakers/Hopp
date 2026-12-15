@@ -115,6 +115,9 @@ const PREMIUM_NAMES: Record<Exclude<Theme["premium"], "">, string> = {
   vigor: "Vigor / Suplementos",
   aurea: "Áurea / Imóveis",
   navalha: "Navalha / Barbearia",
+  pele: "Pele / Skincare",
+  arena: "Arena / Academia",
+  ambiente: "Ambiente / Interiores",
 };
 
 export function ThemePanel({ doc, onChange, onGoColors }: PanelProps) {
