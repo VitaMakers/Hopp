@@ -19,6 +19,7 @@ import { navalha } from "./navalha";
 import { pele } from "./pele";
 import { arena } from "./arena";
 import { ambiente } from "./ambiente";
+import { forjen } from "./forjen";
 
 // Every design of the "site" family, by its theme.premium id.
-export const SITE_RENDERS: Record<string, SiteRender> = { natal, natalarte, nautica, neon, morada, reforma, obra, atelier, forja, rota, patinha, casapet, vetta, lume, vigor, aurea, navalha, pele, arena, ambiente };
+export const SITE_RENDERS: Record<string, SiteRender> = { natal, natalarte, nautica, neon, morada, reforma, obra, atelier, forja, rota, patinha, casapet, vetta, lume, vigor, aurea, navalha, pele, arena, ambiente, forjen };

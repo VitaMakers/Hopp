@@ -1,0 +1,156 @@
+/* Forjen — fitness club (dark crimson cover and photos lit in the accent colour, light page). */
+.site-forjen { font-family: "Outfit Variable", system-ui, sans-serif; --fj-deep: color-mix(in srgb, var(--s-accent) 46%, #000); --fj-night: color-mix(in srgb, var(--s-accent) 22%, #060303); --fj-card: color-mix(in srgb, var(--s-accent) 6%, #fff); --fj-line: color-mix(in srgb, var(--s-text) 14%, transparent); --fj-mut: color-mix(in srgb, var(--s-text) 68%, var(--s-bg)); padding-bottom: 0; }
+.site-forjen svg { display: block; }
+
+/* Photos take the accent colour, like a gym lit in red. */
+.site-forjen .fj-tint { position: relative; display: block; overflow: hidden; background: var(--fj-night); }
+/* With the original crimson the photos keep their own colours; with another accent they are re-lit in it. */
+.site-forjen:has(.fj-footer.recolor) :is(.fj-tint, .fj-photo) img { filter: grayscale(1) contrast(1.1); }
+.site-forjen:has(.fj-footer.recolor) :is(.fj-tint, .fj-photo)::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, color-mix(in srgb, var(--s-accent) 80%, transparent), color-mix(in srgb, var(--fj-deep) 88%, transparent)); mix-blend-mode: multiply; }
+
+/* Cover. */
+.site-forjen .fj-hero { position: relative; display: flex; flex-direction: column; min-height: 720px; background: linear-gradient(180deg, color-mix(in srgb, var(--s-accent) 92%, #000) 0%, color-mix(in srgb, var(--s-accent) 78%, #000) 38%, var(--fj-night) 100%); color: #fff; overflow: hidden; }
+.site-forjen .fj-photo { position: absolute; inset: auto 0 0 0; height: 60%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%); }
+.site-forjen .fj-photo img { width: 100%; height: 100%; object-fit: cover; }
+.site-forjen .fj-hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 22%; pointer-events: none; background: linear-gradient(0deg, color-mix(in srgb, var(--fj-night) 82%, transparent), transparent); }
+.site-forjen .fj-bar { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 18px 0; }
+.site-forjen .fj-brand { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 24px; }
+.site-forjen .fj-brand span { min-width: 0; }
+.site-forjen .fj-brand b { display: block; font-size: 16px; font-weight: 700; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; overflow-wrap: anywhere; }
+.site-forjen .fj-brand small { display: block; margin-top: 3px; font-size: 7.5px; font-weight: 500; line-height: 1; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.9; }
+.site-forjen .fj-logo { width: 34px; height: 34px; object-fit: contain; flex: none; }
+.site-forjen .fj-join { flex: none; padding: 8px 15px; border-radius: 99px; border: 1px solid rgb(255 255 255 / 0.7); font-size: 12px; font-weight: 500; }
+.site-forjen .fj-head { position: relative; padding: 30px 18px 0; }
+.site-forjen .fj-giant { font-weight: 700; line-height: 0.88; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; color: color-mix(in srgb, var(--s-accent) 12%, #fff); }
+.site-forjen .fj-spaced { margin-top: 10px; font-size: 13px; font-weight: 400; letter-spacing: 0.52em; text-transform: uppercase; overflow-wrap: anywhere; }
+.site-forjen .fj-spaced.dark { margin-top: 14px; font-size: 10.5px; letter-spacing: 0.3em; line-height: 1.7; color: var(--s-text); }
+.site-forjen .fj-mid { position: relative; display: flex; justify-content: space-between; gap: 14px; padding: 22px 18px 0; }
+.site-forjen .fj-copy { min-width: 0; max-width: 62%; }
+.site-forjen .fj-pill { display: inline-block; padding: 6px 13px; border-radius: 99px; border: 1px solid rgb(255 255 255 / 0.75); font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+.site-forjen .fj-sub { margin: 14px 0 16px; font-size: 13.5px; line-height: 1.4; }
+.site-forjen .fj-nums { flex: none; display: flex; flex-direction: column; gap: 12px; max-width: 34%; text-align: right; }
+.site-forjen .fj-nums > div { padding-bottom: 10px; border-bottom: 1px solid rgb(255 255 255 / 0.4); }
+.site-forjen .fj-nums > div:last-child { border-bottom: 0; }
+.site-forjen .fj-nums b { display: block; font-size: 24px; font-weight: 600; line-height: 1; }
+.site-forjen .fj-nums small { display: block; margin-top: 4px; font-size: 9px; font-weight: 500; letter-spacing: 0.08em; line-height: 1.3; text-transform: uppercase; opacity: 0.92; }
+.site-forjen .fj-tagline { position: relative; z-index: 1; display: block; margin: auto 18px 20px; padding-left: 12px; border-left: 3px solid color-mix(in srgb, var(--s-accent) 70%, #ff4d4d); text-transform: uppercase; }
+.site-forjen .fj-tagline small { display: block; font-size: 12.5px; font-weight: 400; letter-spacing: 0.04em; }
+.site-forjen .fj-tagline b { display: block; font-size: 12.5px; font-weight: 500; letter-spacing: 0.04em; }
+
+/* Buttons. */
+.site-forjen .fj-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 6px 0 16px; border-radius: 99px; background: var(--fj-deep); color: #fff; font-size: 12.5px; font-weight: 600; }
+.site-forjen .fj-btn i { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; }
+.site-forjen .fj-btn.light { background: #fff; color: var(--fj-deep); }
+.site-forjen .fj-btn.line { margin-top: 16px; background: transparent; border: 1.5px solid var(--fj-deep); color: var(--fj-deep); }
+.site-forjen .fj-center { display: flex; justify-content: center; margin-top: 16px; }
+
+/* Manifesto and the video card. */
+.site-forjen .fj-manifesto { padding: 34px 18px 8px; text-align: center; }
+.site-forjen .fj-h { font-size: clamp(24px, 7.4cqi, 31px); font-weight: 600; line-height: 1.06; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.site-forjen .fj-h .ac { color: var(--fj-deep); }
+.site-forjen .fj-h.up { text-transform: uppercase; font-size: clamp(23px, 7cqi, 29px); }
+.site-forjen .fj-h.sm { font-size: clamp(18px, 5.4cqi, 22px); }
+.site-forjen .fj-video { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; margin-top: 24px; text-align: left; }
+.site-forjen .fj-video .fj-tint { aspect-ratio: 16 / 10; border-radius: 16px; }
+.site-forjen .fj-video .fj-tint i { position: absolute; z-index: 1; left: 50%; top: 50%; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #fff; color: var(--fj-deep); font-size: 15px; }
+.site-forjen .fj-video > div { display: flex; flex-direction: column; justify-content: center; padding: 14px; border-radius: 16px; background: var(--fj-card); }
+.site-forjen .fj-video small { font-size: 8.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fj-mut); }
+.site-forjen .fj-video b { margin-top: 4px; font-size: 15px; font-weight: 600; line-height: 1.2; }
+
+/* Sections. */
+.site-forjen .fj-sec { padding: 30px 18px 4px; }
+.site-forjen .fj-sec.mid { text-align: center; }
+.site-forjen .fj-label { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.site-forjen .fj-label::before { content: ""; width: 22px; height: 2px; background: var(--s-accent); }
+.site-forjen .fj-label.mid { justify-content: center; }
+.site-forjen .fj-p { margin-top: 10px; font-size: 13.5px; line-height: 1.5; color: var(--fj-mut); }
+
+/* Class cards. */
+.site-forjen .fj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.site-forjen .fj-class { position: relative; display: block; aspect-ratio: 5 / 6; border-radius: 14px; overflow: hidden; color: #fff; }
+.site-forjen .fj-class .fj-tint { position: absolute; inset: 0; }
+.site-forjen .fj-class .fj-tint::before { content: ""; position: absolute; z-index: 1; inset: 40% 0 0; background: linear-gradient(0deg, rgb(0 0 0 / 0.78), transparent); }
+.site-forjen .fj-class > i, .site-forjen .fj-prog > i { position: absolute; z-index: 2; right: 10px; top: 10px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--fj-deep); font-size: 13px; }
+.site-forjen .fj-class-txt { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 12px; }
+.site-forjen .fj-class-txt small { display: block; font-size: 9.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+.site-forjen .fj-class-txt b { display: block; font-size: 15px; font-weight: 600; line-height: 1.15; }
+.site-forjen .fj-class-txt em { display: block; margin-top: 4px; font-style: normal; font-size: 13px; font-weight: 700; }
+.site-forjen .fj-class-txt u { text-decoration: none; font-size: 11px; font-weight: 400; opacity: 0.9; }
+
+/* Facilities. */
+.site-forjen .fj-thumbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.site-forjen .fj-thumbs .fj-tint { aspect-ratio: 4 / 3; border-radius: 12px; }
+.site-forjen .fj-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.site-forjen .fj-perks { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
+.site-forjen .fj-perks a { display: flex; align-items: center; gap: 7px; min-width: 0; padding-right: 6px; border-right: 1px solid var(--fj-line); font-size: 11px; font-weight: 500; line-height: 1.2; }
+.site-forjen .fj-perks a:last-child { border-right: 0; }
+.site-forjen .fj-perks svg { flex: none; font-size: 20px; color: var(--fj-deep); }
+.site-forjen .fj-wide { margin-top: 16px; aspect-ratio: 16 / 10; border-radius: 16px; color: #fff; }
+.site-forjen .fj-wide span { position: absolute; z-index: 1; left: 14px; bottom: 14px; padding: 6px 12px; border-radius: 99px; border: 1px solid rgb(255 255 255 / 0.7); font-size: 10.5px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+.site-forjen .fj-wide b { position: absolute; z-index: 1; right: 14px; top: 12px; font-size: 26px; font-weight: 600; }
+
+/* Numbers card. */
+.site-forjen .fj-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); margin: 26px 18px 0; padding: 18px 6px; border-radius: 16px; background: var(--fj-card); }
+.site-forjen .fj-stats > div { padding: 0 8px; text-align: center; border-left: 1px solid var(--fj-line); min-width: 0; }
+.site-forjen .fj-stats > div:first-child { border-left: 0; }
+.site-forjen .fj-stats b { display: block; font-size: clamp(20px, 6.4cqi, 27px); font-weight: 600; line-height: 1.1; color: var(--fj-deep); overflow-wrap: anywhere; }
+.site-forjen .fj-stats span { display: block; margin-top: 4px; font-size: 10.5px; line-height: 1.25; color: var(--fj-mut); }
+
+/* Steps. */
+.site-forjen .fj-steps { margin-top: 16px; text-align: left; }
+.site-forjen .fj-steps > div { display: flex; align-items: center; gap: 12px; padding: 13px 14px; margin-top: 8px; border-radius: 14px; background: var(--fj-card); }
+.site-forjen .fj-steps i { flex: none; font-size: 19px; color: var(--fj-deep); }
+.site-forjen .fj-steps em { flex: none; font-style: normal; font-size: 15px; font-weight: 700; color: var(--fj-deep); }
+.site-forjen .fj-steps span { flex: 1; min-width: 0; }
+.site-forjen .fj-steps b { display: block; font-size: 13.5px; font-weight: 600; }
+.site-forjen .fj-steps small { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.35; color: var(--fj-mut); }
+.site-forjen .fj-steps u { flex: none; text-decoration: none; font-size: 12px; font-weight: 700; color: var(--fj-deep); }
+.site-forjen .fj-steps .on { background: var(--fj-deep); color: #fff; }
+.site-forjen .fj-steps .on :is(i, em, small, u) { color: inherit; }
+.site-forjen .fj-steps .off { opacity: 0.45; }
+
+/* Programme cards. */
+.site-forjen .fj-progs { display: flex; gap: 10px; margin: 16px -18px 0; padding: 0 18px 4px; overflow-x: auto; scrollbar-width: none; }
+.site-forjen .fj-progs::-webkit-scrollbar { display: none; }
+.site-forjen .fj-prog { position: relative; flex: none; width: 158px; height: 204px; border-radius: 14px; overflow: hidden; color: #fff; }
+.site-forjen .fj-prog .fj-tint { position: absolute; inset: 0; }
+.site-forjen .fj-prog .fj-tint::before { content: ""; position: absolute; z-index: 1; inset: 45% 0 0; background: linear-gradient(0deg, rgb(0 0 0 / 0.78), transparent); }
+.site-forjen .fj-prog > i { top: auto; bottom: 12px; }
+.site-forjen .fj-prog-txt { position: absolute; z-index: 2; left: 12px; right: 44px; bottom: 12px; }
+.site-forjen .fj-prog-txt b { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.15; }
+.site-forjen .fj-prog-txt small { display: block; margin-top: 3px; font-size: 10.5px; opacity: 0.88; }
+
+/* Quick links. */
+.site-forjen .fj-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.site-forjen .fj-chips a { padding: 9px 15px; border-radius: 99px; border: 1px solid var(--fj-line); font-size: 12.5px; font-weight: 500; }
+.site-forjen .fj-chips a.on { background: var(--fj-deep); border-color: var(--fj-deep); color: #fff; }
+
+/* Closing band and footer. */
+.site-forjen .fj-final { margin-top: 32px; padding: 36px 20px; background: linear-gradient(180deg, var(--fj-deep), var(--fj-night)); color: #fff; text-align: center; }
+.site-forjen .fj-final p { margin: 12px auto 18px; max-width: 290px; font-size: 13px; line-height: 1.45; opacity: 0.9; }
+.site-forjen .fj-footer { position: relative; padding: 28px 18px 0; background: linear-gradient(180deg, var(--fj-deep), var(--fj-night)); color: #fff; overflow: hidden; }
+.site-forjen .fj-final + .fj-footer, .site-forjen .sp-promo + .sp-footer .fj-footer { border-top: 1px solid rgb(255 255 255 / 0.14); }
+.site-forjen .fj-footer p { margin-top: 12px; font-size: 12.5px; opacity: 0.88; }
+.site-forjen .fj-socials { display: flex; gap: 8px; margin-top: 14px; }
+.site-forjen .fj-socials a { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 9px; border: 1px solid rgb(255 255 255 / 0.4); }
+.site-forjen .fj-socials svg { width: 15px; height: 15px; }
+.site-forjen .fj-giant.ghost { margin: 20px -4px -0.14em; font-size: clamp(54px, 23cqi, 108px); font-style: italic; color: color-mix(in srgb, var(--s-accent) 60%, transparent); }
+
+
+/* Facility zone numbers (03 Training zones / 01 Wellness studio). */
+.site-forjen .fj-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 10px; margin-top: 16px; padding: 16px 6px; border-radius: 14px; background: var(--fj-card); }
+.site-forjen .fj-zones > div { padding: 0 8px; text-align: center; border-left: 1px solid var(--fj-line); min-width: 0; }
+.site-forjen .fj-zones > div:first-child { border-left: 0; }
+.site-forjen .fj-zones b { display: block; font-size: 26px; font-weight: 700; line-height: 1; color: var(--fj-deep); }
+.site-forjen .fj-zones small { display: block; margin-top: 5px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.3; text-transform: uppercase; color: var(--fj-mut); }
+
+/* "Achieve your goals" — two tall image cards. */
+.site-forjen .fj-goals { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.site-forjen .fj-goal { position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; color: #fff; }
+.site-forjen .fj-goal .fj-tint { position: absolute; inset: 0; }
+.site-forjen .fj-goal .fj-tint::before { content: ""; position: absolute; z-index: 1; inset: 40% 0 0; background: linear-gradient(0deg, rgb(0 0 0 / 0.82), transparent); }
+.site-forjen .fj-goal .fj-tint img { width: 100%; height: 100%; object-fit: cover; }
+.site-forjen .fj-goal-txt { position: absolute; z-index: 2; left: 14px; right: 44px; bottom: 14px; }
+.site-forjen .fj-goal-txt b { display: block; font-size: 16px; font-weight: 700; line-height: 1.12; }
+.site-forjen .fj-goal-txt small { display: block; margin-top: 4px; font-size: 10.5px; opacity: 0.9; }
+.site-forjen .fj-goal > i { position: absolute; z-index: 2; right: 12px; bottom: 14px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--fj-deep); font-size: 13px; }
