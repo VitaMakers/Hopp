@@ -1,0 +1,113 @@
+/* Ambiente — interior design (cream page, brown surfaces, soft rounded cards). */
+.site-ambiente { font-family: "Manrope Variable", system-ui, sans-serif; --am-deep: color-mix(in srgb, var(--s-accent) 72%, #000); --am-grad: linear-gradient(160deg, color-mix(in srgb, var(--s-accent) 86%, #fff) 0%, var(--s-accent) 50%, var(--am-deep) 100%); --am-card: color-mix(in srgb, var(--s-accent) 12%, var(--s-bg)); --am-pale: color-mix(in srgb, var(--s-bg) 88%, #fff); --am-line: color-mix(in srgb, var(--s-text) 18%, transparent); --am-mut: color-mix(in srgb, var(--s-text) 70%, var(--s-bg)); padding-bottom: 0; }
+.site-ambiente svg { display: block; }
+
+/* Cover: brown block with a curved base, giant word behind the armchair. */
+.site-ambiente .am-cover { position: relative; min-height: 372px; background: var(--am-grad); color: var(--am-pale); border-radius: 0 0 46% 46% / 0 0 54px 54px; overflow: hidden; }
+.site-ambiente .am-bar { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 18px 0; }
+.site-ambiente .am-brand { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 24px; }
+.site-ambiente .am-brand b { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.site-ambiente .am-logo { width: 32px; height: 32px; object-fit: contain; flex: none; }
+.site-ambiente .am-socials { display: flex; gap: 8px; flex: none; }
+.site-ambiente .am-socials a { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); }
+.site-ambiente .am-socials a:last-child { background: var(--am-pale); border-color: var(--am-pale); color: var(--am-deep); }
+.site-ambiente .am-socials svg { width: 15px; height: 15px; }
+.site-ambiente .am-giant { position: relative; margin: 8px 0 0; text-align: center; font-weight: 700; line-height: 0.92; letter-spacing: -0.04em; white-space: nowrap; color: var(--am-pale); }
+.site-ambiente .am-photo { position: absolute; inset: 0; }
+.site-ambiente .am-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--am-deep) 62%, transparent), transparent 40%); }
+.site-ambiente .am-cover.cut .am-photo { inset: auto 0 0 50%; width: 62%; height: 74%; transform: translateX(-50%); }
+.site-ambiente .am-cover.cut .am-photo::after { display: none; }
+.site-ambiente .am-cover.cut .am-photo img { object-fit: contain; object-position: 50% 100%; filter: sepia(0.5) saturate(1.25) brightness(0.98) drop-shadow(0 18px 18px rgb(0 0 0 / 0.28)); }
+.site-ambiente .am-cover:not(.cut) .am-giant { z-index: 1; margin-top: 44px; }
+.site-ambiente .am-intro { padding: 24px 18px 6px; }
+.site-ambiente .am-title { margin-top: 10px; font-size: clamp(26px, 8cqi, 34px); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; color: var(--am-deep); overflow-wrap: anywhere; }
+.site-ambiente .am-sub { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--am-mut); }
+.site-ambiente .am-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.site-ambiente .am-btn { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 16px; border-radius: 9px; background: var(--am-deep); color: var(--am-pale); font-size: 13px; font-weight: 600; }
+.site-ambiente .am-btn.line { background: transparent; border: 1.5px solid var(--am-deep); color: var(--am-deep); }
+.site-ambiente .am-btn.dark { margin-top: 16px; }
+
+/* Sections. */
+.site-ambiente .am-sec { padding: 30px 18px 4px; }
+.site-ambiente .am-tag { display: inline-block; padding: 4px 11px; border-radius: 99px; border: 1px solid var(--am-line); font-size: 9.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.site-ambiente .am-tag.top { margin-top: 18px; }
+.site-ambiente .am-h { margin-top: 12px; font-size: clamp(24px, 7.4cqi, 31px); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+.site-ambiente .am-h.lead { color: var(--am-deep); }
+.site-ambiente .am-h.lead span:first-child::first-line { color: var(--s-accent); }
+.site-ambiente .am-h.up { text-transform: uppercase; font-weight: 500; font-size: clamp(21px, 6.4cqi, 27px); letter-spacing: -0.02em; }
+.site-ambiente .am-h.rule { padding-bottom: 14px; border-bottom: 1px solid var(--am-line); }
+.site-ambiente .am-h.big { font-size: clamp(30px, 9.4cqi, 40px); line-height: 1.02; }
+.site-ambiente .am-h.mid { font-size: clamp(20px, 6cqi, 25px); }
+.site-ambiente .am-p { margin-top: 12px; font-size: 13.5px; line-height: 1.55; color: var(--am-mut); }
+
+/* Service cards. */
+.site-ambiente .am-cards { display: grid; gap: 10px; margin-top: 18px; }
+.site-ambiente .am-card { position: relative; display: block; padding: 18px 56px 18px 18px; border-radius: 16px; background: var(--am-grad); color: var(--am-pale); }
+.site-ambiente .am-card.soft { background: var(--am-card); color: var(--s-text); }
+.site-ambiente .am-card > svg { font-size: 30px; }
+.site-ambiente .am-card-img { display: block; width: 46px; height: 46px; border-radius: 12px; overflow: hidden; }
+.site-ambiente .am-card b { display: block; margin-top: 10px; font-size: 16.5px; font-weight: 600; }
+.site-ambiente .am-card small { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.4; opacity: 0.88; }
+.site-ambiente .am-card i { position: absolute; right: 16px; bottom: 16px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid currentColor; font-size: 13px; }
+
+/* Studio card (photo with play + name). */
+.site-ambiente .am-video { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; margin-top: 18px; }
+.site-ambiente .am-video > span { position: relative; display: block; aspect-ratio: 16 / 11; border-radius: 16px; overflow: hidden; }
+.site-ambiente .am-video i { position: absolute; left: 50%; top: 50%; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: var(--am-pale); color: var(--am-deep); font-size: 15px; }
+.site-ambiente .am-video > div { display: flex; flex-direction: column; justify-content: center; padding: 14px; border-radius: 16px; background: var(--am-card); }
+.site-ambiente .am-video small { font-size: 9px; font-weight: 600; letter-spacing: 0.04em; color: var(--s-accent); }
+.site-ambiente .am-video b { margin-top: 4px; font-size: 17px; font-weight: 600; line-height: 1.15; }
+
+/* Numbers with icons. */
+.site-ambiente .am-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 10px; margin: 22px 18px 0; padding-top: 18px; border-top: 1px solid var(--am-line); }
+.site-ambiente .am-stats > div { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.site-ambiente .am-stats i { display: flex; align-items: center; justify-content: center; flex: none; width: 38px; height: 38px; border-radius: 10px; background: var(--am-card); color: var(--am-deep); font-size: 20px; }
+.site-ambiente .am-stats span { min-width: 0; }
+.site-ambiente .am-stats b { display: block; font-size: 22px; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
+.site-ambiente .am-stats small { display: block; font-size: 11px; line-height: 1.25; color: var(--am-mut); }
+
+/* Featured projects. */
+.site-ambiente .am-grid { display: grid; gap: 18px; margin-top: 18px; }
+.site-ambiente .am-proj { display: block; }
+.site-ambiente .am-proj-img { display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; }
+.site-ambiente .am-proj-img img { filter: sepia(0.22) saturate(1.05); }
+.site-ambiente .am-proj-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
+.site-ambiente .am-proj-row > span { min-width: 0; }
+.site-ambiente .am-proj b { display: block; font-size: 14.5px; font-weight: 700; }
+.site-ambiente .am-proj small { display: block; font-size: 11.5px; color: var(--am-mut); }
+.site-ambiente .am-proj em { display: block; margin-top: 2px; font-style: normal; font-size: 12px; font-weight: 600; color: var(--s-accent); }
+.site-ambiente .am-proj u { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 99px; background: var(--am-deep); color: var(--am-pale); text-decoration: none; font-size: 11px; font-weight: 600; }
+
+/* Why choose us. */
+.site-ambiente .am-wide { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; }
+.site-ambiente .am-wide img { filter: sepia(0.2) saturate(1.05); }
+.site-ambiente .am-wide span { position: absolute; left: 12px; top: 12px; padding: 5px 12px; border-radius: 99px; background: var(--am-pale); color: var(--am-deep); font-size: 10.5px; font-weight: 600; }
+.site-ambiente .am-why { display: flex; align-items: flex-end; gap: 12px; }
+.site-ambiente .am-why strong { font-size: 40px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; color: var(--s-accent); }
+
+/* Rows with a big number. */
+.site-ambiente .am-rows { margin-top: 14px; }
+.site-ambiente .am-rows > div { display: flex; align-items: center; gap: 12px; padding: 13px 14px; margin-top: 8px; border-radius: 14px; background: var(--am-pale); border: 1px solid color-mix(in srgb, var(--s-text) 7%, transparent); }
+.site-ambiente .am-rows i { display: flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--am-card); color: var(--am-deep); font-size: 19px; }
+.site-ambiente .am-rows span { flex: 1; min-width: 0; }
+.site-ambiente .am-rows b { display: block; font-size: 13.5px; font-weight: 700; }
+.site-ambiente .am-rows small { display: block; margin-top: 2px; font-size: 11px; line-height: 1.35; color: var(--am-mut); }
+.site-ambiente .am-rows em { flex: none; font-style: normal; font-size: 24px; font-weight: 500; letter-spacing: -0.02em; }
+.site-ambiente .am-rows .on { background: var(--am-grad); color: var(--am-pale); border-color: transparent; }
+.site-ambiente .am-rows .on small { color: inherit; opacity: 0.88; }
+.site-ambiente .am-rows .off { opacity: 0.45; }
+
+/* Categories. */
+.site-ambiente .am-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.site-ambiente .am-chips a { padding: 9px 15px; border-radius: 99px; border: 1px solid var(--am-line); font-size: 12.5px; font-weight: 500; }
+.site-ambiente .am-chips a.on { background: var(--am-deep); border-color: var(--am-deep); color: var(--am-pale); }
+
+/* Closing card and footer. */
+.site-ambiente .am-final { margin: 30px 14px 0; padding: 30px 22px; border-radius: 22px; background: var(--am-card); }
+.site-ambiente .am-final .am-h { margin-top: 0; color: var(--am-deep); }
+.site-ambiente .am-final p { margin: 12px 0 18px; font-size: 13.5px; line-height: 1.5; color: var(--am-mut); }
+.site-ambiente .am-footer { position: relative; margin-top: 30px; padding: 30px 18px 0; background: linear-gradient(180deg, var(--am-deep), color-mix(in srgb, var(--am-deep) 70%, #000)); color: var(--am-pale); overflow: hidden; }
+.site-ambiente .am-footer p { margin-top: 10px; max-width: 250px; font-size: 13px; line-height: 1.4; opacity: 0.88; }
+.site-ambiente .am-footer .am-socials { margin-top: 16px; }
+.site-ambiente .am-footer .am-socials a:last-child { background: transparent; border-color: color-mix(in srgb, currentColor 45%, transparent); color: inherit; }
+.site-ambiente .am-giant.ghost { margin: 22px -6px -0.16em; text-align: left; font-size: clamp(60px, 25cqi, 120px); color: color-mix(in srgb, var(--s-accent) 70%, transparent); }

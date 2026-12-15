@@ -1,0 +1,120 @@
+/* Pele — skincare (cream page, crimson surfaces, light sans titles, serif accents). */
+.site-pele { font-family: "Manrope Variable", system-ui, sans-serif; --pl-deep: color-mix(in srgb, var(--s-accent) 78%, #000); --pl-grad: linear-gradient(150deg, color-mix(in srgb, var(--s-accent) 88%, #fff) 0%, var(--s-accent) 45%, var(--pl-deep) 100%); --pl-card: color-mix(in srgb, var(--s-accent) 7%, var(--s-bg)); --pl-line: color-mix(in srgb, var(--s-accent) 22%, var(--s-bg)); --pl-mut: color-mix(in srgb, var(--s-text) 72%, var(--s-bg)); padding-bottom: 0; }
+.site-pele svg { display: block; }
+.site-pele .pl-mono { display: block; font: 500 10.5px/1.2 "Space Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Top bar and the rounded crimson cover. */
+.site-pele .pl-hero { padding: 16px 14px 0; }
+.site-pele .pl-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 2px 4px 14px; }
+.site-pele .pl-brand { display: flex; align-items: center; gap: 7px; min-width: 0; color: var(--s-accent); font-size: 20px; }
+.site-pele .pl-brand b { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.site-pele .pl-logo { width: 30px; height: 30px; object-fit: contain; flex: none; }
+.site-pele .pl-socials { display: flex; gap: 8px; flex: none; }
+.site-pele .pl-socials a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--pl-line); color: var(--s-accent); }
+.site-pele .pl-socials a:last-child { background: var(--s-accent); border-color: var(--s-accent); color: var(--s-on-accent); }
+.site-pele .pl-socials svg { width: 16px; height: 16px; }
+.site-pele .pl-cover { position: relative; min-height: 330px; border-radius: 22px; overflow: hidden; background: var(--pl-grad); color: var(--s-on-accent); display: flex; align-items: flex-end; }
+.site-pele .pl-photo { position: absolute; inset: 0 0 0 30%; }
+.site-pele .pl-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--s-accent) 0%, color-mix(in srgb, var(--s-accent) 55%, transparent) 30%, transparent 62%), linear-gradient(0deg, color-mix(in srgb, var(--pl-deep) 70%, transparent), transparent 45%); }
+.site-pele .pl-cover-in { position: relative; width: 100%; padding: 26px 20px 22px; }
+.site-pele .pl-cover-in .pl-mono { margin-bottom: 12px; opacity: 0.92; }
+.site-pele .pl-title { font-size: clamp(34px, 11cqi, 46px); font-weight: 600; line-height: 0.94; letter-spacing: -0.03em; text-transform: uppercase; overflow-wrap: anywhere; max-width: 78%; }
+.site-pele .pl-sub { margin-top: 12px; max-width: 232px; font-size: 13.5px; line-height: 1.4; opacity: 0.94; }
+.site-pele .pl-btns { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.site-pele .pl-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border-radius: 99px; background: var(--s-accent); color: var(--s-on-accent); font-size: 13px; font-weight: 600; box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--s-accent) 70%, transparent); }
+.site-pele .pl-btn.light { background: var(--s-bg); color: var(--s-accent); box-shadow: none; }
+.site-pele .pl-btn.sm { min-height: 34px; padding: 0 14px; font-size: 12px; align-self: flex-start; margin-top: 4px; }
+.site-pele .pl-play { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; }
+.site-pele .pl-play i { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--s-bg); color: var(--s-accent); font-size: 14px; }
+
+/* Results bento. */
+.site-pele .pl-bento { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 14px 4px; }
+.site-pele .pl-res { grid-column: 1 / -1; padding: 20px; border-radius: 18px; background: var(--pl-grad); color: var(--s-on-accent); }
+.site-pele .pl-res h2 { margin-top: 14px; font-size: 24px; font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; }
+.site-pele .pl-res-n { display: flex; align-items: baseline; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--s-on-accent) 28%, transparent); }
+.site-pele .pl-res-n b { font-size: 34px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
+.site-pele .pl-res-n small { font-size: 12px; opacity: 0.9; }
+.site-pele .pl-tex { position: relative; min-height: 190px; border-radius: 18px; overflow: hidden; background: var(--pl-card); }
+.site-pele .pl-tex img { position: absolute; inset: 0; }
+.site-pele .pl-tex b { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 14px 14px; font-size: 16px; font-weight: 500; line-height: 1.15; color: #fff; background: linear-gradient(0deg, color-mix(in srgb, var(--pl-deep) 88%, transparent), transparent); }
+.site-pele .pl-ben { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 16px 14px; border-radius: 18px; background: var(--pl-card); }
+.site-pele .pl-ben span { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; }
+.site-pele .pl-ben i { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--pl-line); background: var(--s-bg); color: var(--s-accent); font-size: 15px; flex: none; }
+
+/* Sections. */
+.site-pele .pl-sec { padding: 30px 18px 6px; }
+.site-pele .pl-label { display: block; margin-bottom: 12px; padding-top: 12px; position: relative; font: 500 10.5px/1.2 "Space Mono", ui-monospace, monospace; letter-spacing: 0.1em; text-transform: uppercase; }
+.site-pele .pl-label::before { content: ""; position: absolute; left: 0; top: 0; width: 26px; height: 2px; background: var(--s-accent); }
+.site-pele .pl-label.plain { padding-top: 0; color: var(--s-accent); font-family: inherit; font-weight: 700; }
+.site-pele .pl-label.plain::before { display: none; }
+.site-pele .pl-h { font-size: clamp(25px, 7.6cqi, 32px); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.site-pele .pl-h .ac { color: var(--s-accent); font-weight: 600; }
+.site-pele .pl-h.tight { font-weight: 700; color: var(--pl-deep); font-size: clamp(22px, 6.8cqi, 28px); }
+.site-pele .pl-h.up { text-transform: uppercase; font-size: clamp(21px, 6.4cqi, 27px); }
+.site-pele .pl-h.up .ac { font-weight: 800; }
+.site-pele .pl-h.serif { font-family: "Fraunces Variable", "Playfair Display", Georgia, serif; text-transform: uppercase; color: var(--s-accent); font-size: clamp(21px, 6.2cqi, 26px); letter-spacing: 0; }
+.site-pele .pl-h.serif.low { text-transform: none; font-size: clamp(24px, 7.2cqi, 30px); }
+.site-pele .pl-p { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--pl-mut); }
+.site-pele .pl-quote { margin-top: 26px; text-align: center; }
+.site-pele .pl-quote p { font-family: "Fraunces Variable", "Playfair Display", Georgia, serif; font-size: clamp(19px, 5.8cqi, 24px); line-height: 1.16; text-transform: uppercase; color: var(--s-accent); }
+.site-pele .pl-quote .it, .site-pele .pl-final .it { font-style: italic; }
+.site-pele .pl-quote > span { display: block; width: 62%; aspect-ratio: 4 / 3; margin: 16px auto 0; border-radius: 20px; overflow: hidden; }
+.site-pele .pl-quote small { display: block; margin: 12px auto 0; max-width: 280px; font-size: 12px; line-height: 1.45; color: var(--pl-mut); }
+
+/* Numbers row. */
+.site-pele .pl-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); margin: 24px 18px 0; }
+.site-pele .pl-stats > div { padding: 2px 8px; text-align: center; border-left: 1px solid var(--pl-line); min-width: 0; }
+.site-pele .pl-stats > div:first-child { border-left: 0; }
+.site-pele .pl-stats b { display: block; font-size: clamp(16px, 5.2cqi, 24px); font-weight: 500; line-height: 1.1; letter-spacing: -0.04em; color: var(--s-accent); white-space: nowrap; }
+.site-pele .pl-stats span { display: block; margin-top: 4px; font-size: 11px; line-height: 1.25; color: var(--pl-mut); }
+
+/* Tall image cards. */
+.site-pele .pl-talls { display: flex; gap: 10px; margin: 18px -18px 0; padding: 0 18px 4px; overflow-x: auto; scrollbar-width: none; }
+.site-pele .pl-talls::-webkit-scrollbar { display: none; }
+.site-pele .pl-tall { position: relative; flex: none; width: 142px; height: 214px; border-radius: 16px; overflow: hidden; background: var(--pl-grad); color: #fff; }
+.site-pele .pl-tall img { position: absolute; inset: 0; }
+.site-pele .pl-tall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--s-accent) 42%, transparent), transparent 40%, color-mix(in srgb, var(--pl-deep) 82%, transparent)); mix-blend-mode: multiply; }
+.site-pele .pl-chip { position: absolute; z-index: 1; left: 10px; top: 10px; max-width: calc(100% - 44px); padding: 5px 11px; border-radius: 99px; background: color-mix(in srgb, #fff 90%, transparent); color: var(--pl-deep); font-size: 11.5px; font-weight: 700; line-height: 1.2; }
+.site-pele .pl-tall i { position: absolute; z-index: 1; right: 12px; top: 10px; font-style: normal; font-size: 17px; line-height: 1.3; }
+.site-pele .pl-tall small { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 12px; font-size: 11.5px; line-height: 1.35; }
+
+/* Numbered steps. */
+.site-pele .pl-steps { margin-top: 12px; }
+.site-pele .pl-steps > div { display: flex; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--pl-line); }
+.site-pele .pl-steps em { flex: none; width: 44px; font-style: normal; font-size: 30px; font-weight: 300; line-height: 1; letter-spacing: -0.04em; color: var(--s-accent); }
+.site-pele .pl-steps i { display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--pl-card); color: var(--s-accent); font-size: 20px; }
+.site-pele .pl-steps span { flex: 1; min-width: 0; }
+.site-pele .pl-steps b { display: block; font-size: 14.5px; font-weight: 700; }
+.site-pele .pl-steps small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.4; color: var(--pl-mut); }
+.site-pele .pl-steps u { flex: none; text-decoration: none; font-size: 12px; font-weight: 600; color: var(--s-accent); }
+.site-pele .pl-steps .on em, .site-pele .pl-steps .on b { color: var(--pl-deep); }
+.site-pele .pl-steps .off { opacity: 0.45; }
+
+/* Favourites grid. */
+.site-pele .pl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.site-pele .pl-prod { display: block; padding: 8px 8px 12px; border-radius: 16px; background: var(--pl-card); text-align: center; }
+.site-pele .pl-prod.on { background: var(--pl-grad); color: var(--s-on-accent); }
+.site-pele .pl-prod-img { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; }
+.site-pele .pl-prod-img svg { position: absolute; right: 8px; top: 8px; font-size: 16px; color: #fff; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.35)); }
+.site-pele .pl-prod b { display: block; margin-top: 10px; font-size: 13.5px; font-weight: 700; color: var(--s-accent); }
+.site-pele .pl-prod.on b { color: inherit; }
+.site-pele .pl-prod small { display: block; margin-top: 2px; font-size: 11px; line-height: 1.3; opacity: 0.82; }
+.site-pele .pl-prod em { display: block; margin-top: 5px; font-style: normal; font-size: 13px; font-weight: 700; }
+.site-pele .pl-center { display: flex; justify-content: center; margin-top: 18px; }
+
+/* Categories. */
+.site-pele .pl-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.site-pele .pl-cats a { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 13px 14px; border-radius: 14px; background: var(--pl-card); font-size: 12.5px; font-weight: 600; }
+.site-pele .pl-cats a:nth-child(3n + 1) { background: var(--pl-grad); color: var(--s-on-accent); }
+.site-pele .pl-cats svg { font-size: 14px; }
+
+/* Closing card and the crimson footer. */
+.site-pele .pl-final { margin: 30px 14px 0; padding: 30px 22px; border-radius: 22px; background: var(--pl-grad); color: var(--s-on-accent); text-align: center; }
+.site-pele .pl-final h2 { font-family: "Fraunces Variable", "Playfair Display", Georgia, serif; font-size: clamp(21px, 6.4cqi, 27px); font-weight: 400; line-height: 1.14; text-transform: uppercase; }
+.site-pele .pl-final p { margin: 12px auto 18px; max-width: 290px; font-size: 13px; line-height: 1.45; opacity: 0.92; }
+.site-pele .pl-footer { position: relative; margin-top: 30px; padding: 30px 20px 0; background: linear-gradient(180deg, var(--s-accent), var(--pl-deep)); color: var(--s-on-accent); overflow: hidden; }
+.site-pele .pl-footer .pl-brand { color: inherit; }
+.site-pele .pl-footer p { margin-top: 10px; max-width: 240px; font-size: 13px; line-height: 1.4; opacity: 0.9; }
+.site-pele .pl-footer .pl-socials { margin-top: 16px; justify-content: flex-start; }
+.site-pele .pl-footer .pl-socials a, .site-pele .pl-footer .pl-socials a:last-child { background: transparent; border-color: color-mix(in srgb, var(--s-on-accent) 40%, transparent); color: inherit; }
+.site-pele .pl-giant { margin: 22px -6px -0.2em; font-size: clamp(54px, 22cqi, 104px); font-weight: 600; line-height: 0.9; letter-spacing: -0.04em; white-space: nowrap; color: color-mix(in srgb, var(--s-on-accent) 22%, transparent); }
