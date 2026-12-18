@@ -170,9 +170,10 @@ export function ModelsGallery({
           <aside aria-label="Prévia do modelo" className="sticky top-6 w-full flex-[1_1_300px] rounded-[14px] border border-[#E5E2DA] bg-white p-5 lg:max-w-[360px]">
             <div className="flex justify-center rounded-[10px] bg-[#F3F2EE] py-5">
               <span className="block overflow-hidden rounded-[34px] border-8 border-stone-900">
-                <ModelThumb doc={doc} width={230} height={450} />
+                <ModelThumb doc={doc} width={230} height={450} scroll />
               </span>
             </div>
+            <p className="mt-2 text-center text-[12px] text-stone-500">Role a prévia para ver o modelo inteiro.</p>
             <h2 className="mt-4 text-lg font-semibold">{current.t.name}</h2>
             <p className="mt-1 text-sm leading-relaxed text-stone-600">{current.t.description}</p>
             {error ? <p className="mt-3 text-sm text-red-700">{error}</p> : null}
