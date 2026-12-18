@@ -117,7 +117,6 @@ const PREMIUM_NAMES: Record<Exclude<Theme["premium"], "">, string> = {
   navalha: "Navalha / Barbearia",
   pele: "Pele / Skincare",
   arena: "Arena / Academia",
-  forjen: "Forjen / Academia",
   ambiente: "Ambiente / Interiores",
 };
 
