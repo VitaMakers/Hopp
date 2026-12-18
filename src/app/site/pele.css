@@ -15,9 +15,9 @@
 .site-pele .pl-socials svg { width: 16px; height: 16px; }
 .site-pele .pl-cover { position: relative; min-height: 330px; border-radius: 22px; overflow: hidden; background: linear-gradient(90deg, color-mix(in srgb, var(--s-accent) 92%, #000), var(--s-accent)); color: var(--s-on-accent); display: flex; align-items: flex-end; }
 .site-pele .pl-photo { position: absolute; inset: 0 0 0 26%; }
-.site-pele .pl-photo img { width: 100%; height: 100%; object-fit: cover; }
+.site-pele .pl-photo img, .site-pele .pl-photo video { width: 100%; height: 100%; object-fit: cover; }
 .site-pele:has(.pl-footer.recolor) .pl-photo { background: var(--s-accent); }
-.site-pele:has(.pl-footer.recolor) .pl-photo img { filter: grayscale(1) contrast(1.05); mix-blend-mode: luminosity; }
+.site-pele:has(.pl-footer.recolor) .pl-photo img, .site-pele:has(.pl-footer.recolor) .pl-photo video { filter: grayscale(1) contrast(1.05); mix-blend-mode: luminosity; }
 .site-pele .pl-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--s-accent) 92%, #000) 0%, color-mix(in srgb, var(--s-accent) 40%, transparent) 22%, transparent 44%); }
 .site-pele .pl-cover-in { position: relative; width: 100%; padding: 26px 20px 22px; }
 .site-pele .pl-cover-in .pl-mono { margin-bottom: 12px; opacity: 0.92; }

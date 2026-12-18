@@ -1,12 +1,12 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import { useContext, type CSSProperties, type ReactNode } from "react";
 import type { Block, PageDoc } from "@/lib/page/schema";
-import { imageSrc, linkHref, socialHref } from "@/lib/page/links";
+import { imageSrc, linkHref, socialHref, videoSrc } from "@/lib/page/links";
 import { SOCIAL_LABELS } from "@/lib/page/constants";
 import { SocialIcon } from "../SocialIcon";
 import { track } from "../track";
-import { BlockLink } from "../PremiumView";
+import { BlockLink, StillContext } from "../PremiumView";
 
 // Shared toolkit of the "site" family (landing-style premium models). Every
 // design gets the same content (SiteCtx) and only decides how to draw it, so
@@ -31,6 +31,9 @@ export type SiteCtx = {
   logo: string;
   hero: {
     photo: string;
+    // Cover video (resolved url) when the owner chose "Vídeo"; "" otherwise.
+    // When set, draw <SiteHeroVideo> in place of the cover photo.
+    video: string;
     // object-position chosen in the editor; spread it on the cover <img>.
     photoStyle: CSSProperties;
     // Cover height chosen in the editor (undefined = the design's own).
@@ -86,6 +89,7 @@ export function buildSiteCtx(doc: PageDoc, handle: string | undefined, brand: st
     logo: img(doc.profile.logo),
     hero: {
       photo: img(slide?.imageUrl || doc.profile.coverUrl),
+      video: p.heroType === "video" ? (videoSrc(p.heroVideos[0] ?? "") ?? "") : "",
       photoStyle: { objectPosition: `${p.heroPosX}% ${p.heroPosY}%` },
       coverStyle: p.coverHeight ? { height: p.coverHeight, minHeight: 0 } : undefined,
       cutout: p.heroCutout || isCutout(slide?.imageUrl || doc.profile.coverUrl),
@@ -145,6 +149,16 @@ export function Img({ src, alt = "", className, style }: { src: string; alt?: st
   if (!url) return null;
   // eslint-disable-next-line @next/next/no-img-element
   return <img className={className} src={url} alt={alt} loading="lazy" style={style} />;
+}
+
+// Cover video for the hero: plays muted on a loop. On a thumbnail (still) it
+// shows the poster image instead, so lists and previews stay light.
+export function SiteHeroVideo({ src, poster, className, style }: { src: string; poster?: string; className?: string; style?: CSSProperties }) {
+  const still = useContext(StillContext);
+  const url = videoSrc(src);
+  if (!url) return poster ? <Img src={poster} className={className} style={style} /> : null;
+  if (still) return poster ? <Img src={poster} className={className} style={style} /> : null;
+  return <video className={className} src={url} style={style} autoPlay muted loop playsInline />;
 }
 
 // Title lines; the last one gets `accent` (when there is more than one).

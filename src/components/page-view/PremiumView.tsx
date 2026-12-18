@@ -17,7 +17,7 @@ import { SiteView } from "./site/SiteView";
 
 // `still`: a thumbnail of the page. Videos don't load or play there.
 type Props = { doc: PageDoc; handle?: string; plan?: string; onEdit?: (target: string) => void; still?: boolean; extra?: React.ReactNode };
-const StillContext = createContext(false);
+export const StillContext = createContext(false);
 
 // In the editor, premium block links open the block; a tagged area (hero,
 // promo, etc.) opens its card in the Blocos tab, and anything else opens the

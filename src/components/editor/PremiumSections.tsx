@@ -865,10 +865,33 @@ function SiteFields({ id, doc, onChange, setPremium }: { id: string; doc: PageDo
   if (id === "premium:hero") {
     const slide = p.heroSlides[0] ?? { imageUrl: "", headline: "", productLabel: "", productName: "", priceFrom: "", price: "", url: "" };
     const setSlide = (patch: Partial<typeof slide>) => setPremium((cur) => ({ heroSlides: cur.heroSlides.length ? cur.heroSlides.map((s, i) => (i === 0 ? { ...s, ...patch } : s)) : [{ ...slide, ...patch }] }));
+    // Designs whose hero can play a video (the editor only offers the choice
+    // on those; the others always show the photo).
+    const videoHero = doc.theme.premium === "pele";
+    const isVideo = videoHero && p.heroType === "video";
+    const heroVideo = p.heroVideos[0] ?? "";
+    const setHeroVideo = (url: string) => setPremium((cur) => ({ heroVideos: cur.heroVideos.length ? cur.heroVideos.map((v, i) => (i === 0 ? url : v)) : [url] }));
     return (
       <div className="flex flex-col gap-3">
-        <TextField label="Foto da capa (link ou envie)" type="url" value={slide.imageUrl} placeholder="https://..." onChange={(imageUrl) => setSlide({ imageUrl })} />
-        <UploadButton label="Enviar foto" onUploaded={(imageUrl) => setSlide({ imageUrl })} />
+        {videoHero ? (
+          <Choice label="Tipo de capa" value={p.heroType} options={{ image: "Imagem", video: "Vídeo" }} onChange={(heroType) => setPremium({ heroType })} />
+        ) : null}
+        {isVideo ? (
+          <>
+            <TextField label="Vídeo da capa (link .mp4 ou envie)" type="url" value={heroVideo} placeholder="https://....mp4" onChange={setHeroVideo} />
+            <VideoUploadButton label={heroVideo ? "Trocar vídeo" : "Enviar vídeo"} onUploaded={setHeroVideo} />
+            {heroVideo ? (
+              // eslint-disable-next-line jsx-a11y/media-has-caption
+              <video src={heroVideo} muted playsInline preload="metadata" className="h-28 w-auto max-w-full rounded-md bg-black object-contain" />
+            ) : null}
+            {hint("O vídeo toca sem som, em loop. Dica: use um vídeo curto e vertical.")}
+          </>
+        ) : (
+          <>
+            <TextField label="Foto da capa (link ou envie)" type="url" value={slide.imageUrl} placeholder="https://..." onChange={(imageUrl) => setSlide({ imageUrl })} />
+            <UploadButton label="Enviar foto" onUploaded={(imageUrl) => setSlide({ imageUrl })} />
+          </>
+        )}
         <PositionControls doc={doc} setPremium={setPremium} />
         <label className="flex flex-col gap-1 text-sm font-medium text-stone-700">
           Altura da capa

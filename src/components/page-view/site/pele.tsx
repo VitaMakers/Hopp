@@ -1,6 +1,6 @@
 "use client";
 
-import { Act, ArrowRight, Heart, Img, Item, Lines, Play, Socials, split, type SiteRender } from "./kit";
+import { Act, ArrowRight, Heart, Img, Item, Lines, Play, SiteHeroVideo, Socials, split, type SiteRender } from "./kit";
 
 const line = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, width: "1em", height: "1em", "aria-hidden": true };
 
@@ -44,8 +44,12 @@ export const pele: SiteRender = (c) => {
           )}
           <Socials c={c} className="pl-socials" max={2} />
         </div>
-        <div className={`pl-cover ${c.hero.photo ? "" : "nop"}`} style={c.hero.coverStyle}>
-          {c.hero.photo ? (
+        <div className={`pl-cover ${c.hero.photo || c.hero.video ? "" : "nop"}`} style={c.hero.coverStyle}>
+          {c.hero.video ? (
+            <div className="pl-photo">
+              <SiteHeroVideo src={c.hero.video} poster={c.hero.photo} className="pl-video" style={c.hero.photoStyle} />
+            </div>
+          ) : c.hero.photo ? (
             <div className="pl-photo">
               <Img src={c.hero.photo} alt={c.brand} style={c.hero.photoStyle} />
             </div>
