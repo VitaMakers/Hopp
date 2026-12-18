@@ -46,13 +46,13 @@ export function ModelThumb({
 
   return (
     <div
-      className={`pointer-events-none relative rounded-[18px] bg-black ring-1 ring-black/10 ${
-        scroll ? "pointer-events-auto overflow-y-auto overflow-x-hidden overscroll-contain" : "overflow-hidden"
+      className={`relative rounded-[18px] bg-black ring-1 ring-black/10 ${
+        scroll ? "overflow-y-auto overflow-x-hidden overscroll-contain" : "pointer-events-none overflow-hidden"
       }`}
-      style={{ width, height }}
+      style={scroll ? { width, height, touchAction: "pan-y", WebkitOverflowScrolling: "touch" } : { width, height }}
       aria-hidden="true"
     >
-      <div style={scroll ? { height: naturalH * scale || undefined } : undefined}>
+      <div className={scroll ? "pointer-events-none" : undefined} style={scroll ? { height: naturalH * scale || undefined } : undefined}>
         <div ref={innerRef} style={{ width: PHONE, transformOrigin: "top left", transform: `scale(${scale})` }}>
           <PageView doc={light} still />
         </div>
