@@ -17,7 +17,7 @@ const Mark = () => (
 export const forjen: SiteRender = (c) => {
   const base = arena(c);
   const word = c.hero.lines.length ? c.hero.lines.join(" ") : c.brand;
-  const giant = { fontSize: `clamp(28px, ${(96 / Math.max(word.length, 4)).toFixed(1)}cqi, 76px)` };
+  const giant = { fontSize: `clamp(28px, ${(94 / Math.max(word.length, 4)).toFixed(1)}cqi, 78px)` };
   return {
     ...base,
     hero: (
