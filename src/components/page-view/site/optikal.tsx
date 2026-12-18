@@ -16,32 +16,43 @@ const Mark = () => (
 // in brackets, a product grid ("NEW VISION (+04)") and a vibrant final block.
 export const optikal: SiteRender = (c) => {
   const items = c.catalog.items;
-  const word = c.hero.lines.length ? c.hero.lines.join(" ") : c.brand;
-  const giant = { fontSize: `clamp(44px, ${(132 / Math.max(word.length, 4)).toFixed(1)}cqi, 112px)` };
+  const word = c.hero.lines.length ? c.hero.lines.join(" ") : "Stand out.";
+  const giant = { fontSize: `clamp(52px, ${(150 / Math.max(word.replace(/\n/g, " ").length, 5)).toFixed(1)}cqi, 108px)` };
+  const markSize = { fontSize: `clamp(52px, ${(142 / Math.max(c.brand.length, 5)).toFixed(1)}cqi, 112px)` };
   return {
     hero: (
       <div className="op-hero" style={c.hero.coverStyle}>
-        <div className="op-top">
-          {c.hero.showName ? (
+        {/* Black top band with the OPTIKAL wordmark. */}
+        <div className="op-band">
+          <div className="op-top">
             <div className="op-brand">
               {c.logo ? <Img src={c.logo} alt="" className="op-logo" /> : <Mark />}
-              <span>
-                <b>{c.brand}</b>
-                {c.brandSub ? <small>{c.brandSub}</small> : null}
-              </span>
+              {c.brandSub ? <small>{c.brandSub}</small> : null}
             </div>
-          ) : (
-            <span />
-          )}
-          <Act c={c} to={c.hero.cta2} id="cta2" className="op-link" />
-        </div>
-        <div className="op-stage">
-          {c.hero.showName || c.hero.lines.length ? (
-            <h1 className="op-giant" style={giant}>
-              {word}
-            </h1>
+            <Act c={c} to={c.hero.cta2} id="cta2" className="op-link" />
+          </div>
+          {c.hero.showName ? (
+            <h2 className="op-wordmark" style={markSize}>
+              {c.brand}
+            </h2>
           ) : null}
-          <div className="op-stage-row">
+        </div>
+        {/* Mint cover: "STAND OUT." with the glasses photo. */}
+        <div className="op-cover">
+          <div className="op-cover-grid">
+            <div className="op-cover-txt">
+              <h1 className="op-giant op-stand" style={giant}>
+                <Lines lines={c.hero.lines.length ? c.hero.lines : ["Stand", "out."]} accent="" />
+              </h1>
+              {c.hero.pill ? <span className="op-tag">{c.hero.pill}</span> : null}
+              {c.hero.sub ? <p className="op-sub">{c.hero.sub}</p> : null}
+              <Act c={c} to={c.hero.cta} id="cta" className="op-btn">
+                {c.hero.cta.label}
+                <i>
+                  <ArrowRight />
+                </i>
+              </Act>
+            </div>
             {c.hero.photo ? (
               <div className="op-media">
                 <Img src={c.hero.photo} alt={c.brand} style={c.hero.photoStyle} />
@@ -53,31 +64,21 @@ export const optikal: SiteRender = (c) => {
                 ) : null}
               </div>
             ) : null}
-            <div className="op-lead">
-              {c.hero.pill ? <span className="op-tag">{c.hero.pill}</span> : null}
-              {c.hero.sub ? <p className="op-sub">{c.hero.sub}</p> : null}
-              <Act c={c} to={c.hero.cta} id="cta" className="op-btn">
-                {c.hero.cta.label}
-                <i>
-                  <ArrowRight />
-                </i>
-              </Act>
+          </div>
+          {c.strip.length ? (
+            <div className="op-nums" data-edit="premium:nav">
+              {c.strip.map((text, i) => {
+                const [value, ...rest] = text.split(" ");
+                return (
+                  <div key={i}>
+                    <b>{value}</b>
+                    {rest.length ? <small>{rest.join(" ")}</small> : null}
+                  </div>
+                );
+              })}
             </div>
-          </div>
+          ) : null}
         </div>
-        {c.strip.length ? (
-          <div className="op-nums" data-edit="premium:nav">
-            {c.strip.map((text, i) => {
-              const [value, ...rest] = text.split(" ");
-              return (
-                <div key={i}>
-                  <b>{value}</b>
-                  {rest.length ? <small>{rest.join(" ")}</small> : null}
-                </div>
-              );
-            })}
-          </div>
-        ) : null}
       </div>
     ),
     // Manifesto with the big lime statement and a lifestyle photo.
