@@ -9,7 +9,7 @@ export const optikalTemplate: SiteTemplate = {
   name: "Optikal",
   category: "Ótica",
   description: "Ótica em preto e verde-limão: capa com o nome gigante e os óculos em destaque, manifesto, grade de modelos com preço, lentes, passo a passo e um bloco final vibrante.",
-  theme: { background: "#eceee7", text: "#0d0f0c", accent: "#b4ec51" },
+  theme: { background: "#e7f2ea", text: "#0d0f0c", accent: "#b4ec51" },
   bio: "Óculos de grau e solar com estilo, tecnologia de lentes e um atendimento que enxerga você.",
   socials: [
     { platform: "instagram", url: "https://www.instagram.com/" },
@@ -18,13 +18,13 @@ export const optikalTemplate: SiteTemplate = {
   premium: {
     tagline: "Eyewear Studio",
     heroPill: "Óculos de grau • Solar • Lentes",
-    heading: "OPTIKAL",
+    heading: "STAND\nOUT.",
     promoButton: "Ver a coleção",
     promoUrl: WHATS,
     siteLabel: "Agendar exame de vista",
     siteUrl: WHATS,
     heroSlides: [
-      ...slide(photo("1572635196237-14b3f281503f"), { productLabel: "Destaque", productName: "Coleção 2025", url: WHATS }),
+      ...slide(photo("1556015048-4d3aa10df74c"), { productLabel: "Destaque", productName: "Coleção 2025", url: WHATS }),
       ...slide(photo("1591076482161-42ce6da69f67")),
     ],
     benefits: ["04 Coleções", "1.5K+ Clientes", "12 Anos de ótica"],
