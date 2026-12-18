@@ -852,7 +852,7 @@ function ClinicFields({ id, doc, onChange, setPremium }: { id: string; doc: Page
 }
 
 // Designs whose highlight part draws a second picture.
-const SITE_SECOND_IMAGE = ["pele", "arena", "ambiente", "forjen"];
+const SITE_SECOND_IMAGE = ["pele", "arena", "ambiente"];
 
 // Editing controls of the "site" family: one card per part, the same for
 // every design of the family. An empty field simply isn't drawn on the page.
@@ -998,7 +998,7 @@ function SiteFields({ id, doc, onChange, setPremium }: { id: string; doc: PageDo
           <>
             <TextField label="Segunda imagem (link ou envie)" type="url" value={p.sizeImageUrl} placeholder="https://..." onChange={(sizeImageUrl) => setPremium({ sizeImageUrl })} />
             <UploadButton label="Enviar segunda imagem" onUploaded={(sizeImageUrl) => setPremium({ sizeImageUrl })} />
-            {(doc.theme.premium === "arena" || doc.theme.premium === "forjen") ? (
+            {doc.theme.premium === "arena" ? (
               <>
                 <TextField label="Terceira imagem (link ou envie)" type="url" value={p.heroSlides[1]?.imageUrl ?? ""} placeholder="https://..." onChange={setThirdImage} />
                 <UploadButton label="Enviar terceira imagem" onUploaded={setThirdImage} />
@@ -1013,9 +1013,6 @@ function SiteFields({ id, doc, onChange, setPremium }: { id: string; doc: PageDo
         <TextField label="Linha acima do título" value={p.featureLabel} maxLength={60} onChange={(featureLabel) => setPremium({ featureLabel })} />
         <TextArea label="Título" value={p.featureTitle} maxLength={100} onChange={(featureTitle) => setPremium({ featureTitle })} />
         <TextField label="Texto" value={p.promoNote} maxLength={80} onChange={(promoNote) => setPremium({ promoNote })} />
-        {doc.theme.premium === "forjen" ? (
-          <ListField label="Áreas (número + nome, ex.: 03 Áreas de treino) — separe por vírgula, até 3" value={p.featureTags} max={3} itemMax={20} onChange={(featureTags) => setPremium({ featureTags })} />
-        ) : null}
         <div className="grid grid-cols-2 gap-3">
           <TextField label="Texto do botão" value={p.contactLabel} maxLength={60} onChange={(contactLabel) => setPremium({ contactLabel })} />
           <TextField label="Link" type="url" value={p.featureUrl} maxLength={2000} onChange={(featureUrl) => setPremium({ featureUrl })} />
