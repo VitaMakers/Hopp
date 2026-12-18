@@ -17,7 +17,6 @@ import { aureaTemplate } from "./aurea";
 import { navalhaTemplate } from "./navalha";
 import { peleTemplate } from "./pele";
 import { arenaTemplate } from "./arena";
-import { forjenTemplate } from "./forjen";
 import { ambienteTemplate } from "./ambiente";
 
-export const SITE_TEMPLATES: SiteTemplate[] = [natalArteTemplate, nauticaTemplate, neonTemplate, moradaTemplate, reformaTemplate, obraTemplate, atelierTemplate, forjaTemplate, rotaTemplate, patinhaTemplate, casapetTemplate, vettaTemplate, lumeTemplate, vigorTemplate, aureaTemplate, navalhaTemplate, peleTemplate, arenaTemplate, forjenTemplate, ambienteTemplate];
+export const SITE_TEMPLATES: SiteTemplate[] = [natalArteTemplate, nauticaTemplate, neonTemplate, moradaTemplate, reformaTemplate, obraTemplate, atelierTemplate, forjaTemplate, rotaTemplate, patinhaTemplate, casapetTemplate, vettaTemplate, lumeTemplate, vigorTemplate, aureaTemplate, navalhaTemplate, peleTemplate, arenaTemplate, ambienteTemplate];
