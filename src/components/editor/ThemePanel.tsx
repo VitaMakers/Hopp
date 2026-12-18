@@ -118,6 +118,7 @@ const PREMIUM_NAMES: Record<Exclude<Theme["premium"], "">, string> = {
   pele: "Pele / Skincare",
   arena: "Arena / Academia",
   ambiente: "Ambiente / Interiores",
+  optikal: "Optikal / Ótica",
 };
 
 export function ThemePanel({ doc, onChange, onGoColors }: PanelProps) {
