@@ -202,6 +202,19 @@ export const arena: SiteRender = (c) => {
               ))}
             </div>
           ) : null}
+          {c.feature.tags.length ? (
+            <div className="ar-zones">
+              {c.feature.tags.map((text, i) => {
+                const [value, ...rest] = text.split(" ");
+                return (
+                  <div key={i}>
+                    <b>{value}</b>
+                    {rest.length ? <small>{rest.join(" ")}</small> : null}
+                  </div>
+                );
+              })}
+            </div>
+          ) : null}
           <Act c={c} to={{ label: c.feature.button, href: c.feature.href }} id="feature" className="ar-btn line">
             {c.feature.button}
             <i>
@@ -261,13 +274,13 @@ export const arena: SiteRender = (c) => {
             </h2>
           ) : null}
           {c.links.items.length ? (
-            <div className="ar-progs">
+            <div className="ar-goals">
               {c.links.items.map((block) => (
-                <Item key={block.id} c={c} block={block} className="ar-prog">
+                <Item key={block.id} c={c} block={block} className="ar-goal">
                   <span className="ar-tint">
                     <Img src={block.imageUrl} alt={block.title} />
                   </span>
-                  <span className="ar-prog-txt">
+                  <span className="ar-goal-txt">
                     <b>{block.title}</b>
                     {block.subtitle ? <small>{block.subtitle}</small> : null}
                   </span>

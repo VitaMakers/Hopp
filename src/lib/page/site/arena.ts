@@ -37,6 +37,7 @@ export const arenaTemplate: SiteTemplate = {
     promoDiscount: "",
     featureImageUrl: "/assets/modelo-arena-fa1.webp",
     sizeImageUrl: "/assets/modelo-arena-fa2.webp",
+    featureTags: ["03 Áreas de treino", "01 Recuperação", "01 Studio bem-estar"],
     contactLabel: "Conhecer a estrutura",
     featureUrl: WHATS,
     hoursTitle: "Como funciona",
@@ -57,7 +58,7 @@ export const arenaTemplate: SiteTemplate = {
     ctaTitle: "",
     ctaText: "",
     ctaButton: "",
-    partOrder: ["premium:hero", "premium:text", "premium:catalog", "premium:feature", "premium:stats", "premium:hours", "premium:links", "premium:nav", "premium:promo"],
+    partOrder: ["premium:hero", "premium:text", "premium:catalog", "premium:feature", "premium:links", "premium:stats", "premium:hours", "premium:nav", "premium:promo"],
   },
   blocks: () => [
     product({ title: "Musculação", price: "R$ 149 / por mês", imageUrl: "/assets/modelo-arena-c1.webp" }),
@@ -71,6 +72,5 @@ export const arenaTemplate: SiteTemplate = {
     ]),
     link({ title: "Treino de força", subtitle: "Do iniciante ao avançado", imageUrl: "/assets/modelo-arena-pr1.webp" }),
     link({ title: "Cardio e resistência", subtitle: "Queime calorias e ganhe fôlego", imageUrl: "/assets/modelo-arena-pr2.webp" }),
-    link({ title: "Funcional", subtitle: "Corpo inteiro em movimento", imageUrl: "/assets/modelo-arena-hall.webp" }),
   ],
 };
