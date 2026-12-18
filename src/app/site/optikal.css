@@ -1,0 +1,126 @@
+/* Optikal — eyewear studio. Bold black + lime-green, heavy condensed display
+   (Anton), technical mono labels (Space Mono). Light page, dark cover. */
+.site-optikal {
+  font-family: "Inter Tight Variable", system-ui, sans-serif;
+  --op-ink: #0b0d09;
+  --op-card: #fff;
+  --op-line: color-mix(in srgb, var(--s-text) 14%, transparent);
+  --op-mut: color-mix(in srgb, var(--s-text) 60%, var(--s-bg));
+  --op-soft: color-mix(in srgb, var(--s-text) 6%, var(--s-bg));
+  padding-bottom: 0;
+}
+.site-optikal b, .site-optikal strong { font-weight: 700; }
+
+/* Shared type. */
+.site-optikal .op-giant { font-family: "Anton", "Barlow Condensed", sans-serif; font-weight: 400; line-height: 0.84; letter-spacing: 0.005em; text-transform: uppercase; }
+.site-optikal .op-h { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: clamp(28px, 11cqi, 40px); line-height: 0.98; letter-spacing: 0.01em; text-transform: uppercase; overflow-wrap: anywhere; }
+.site-optikal .op-h .ac { color: color-mix(in srgb, var(--s-accent) 62%, var(--s-text)); }
+.site-optikal .op-label { display: inline-block; font-family: "Space Mono", ui-monospace, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--op-mut); }
+.site-optikal .op-p { font-size: 13.5px; line-height: 1.5; color: var(--op-mut); }
+
+/* Buttons. */
+.site-optikal .op-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 7px 0 18px; border-radius: 99px; background: var(--s-accent); color: var(--s-on-accent); font-family: "Space Mono", monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.site-optikal .op-btn i { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--op-ink); color: var(--s-accent); font-size: 14px; }
+.site-optikal .op-btn.dark { background: var(--op-ink); color: #fff; }
+.site-optikal .op-btn.dark i { background: var(--s-accent); color: var(--op-ink); }
+.site-optikal .op-ghost { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-family: "Space Mono", monospace; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 2px solid var(--s-accent); padding-bottom: 3px; }
+.site-optikal .op-center { display: flex; justify-content: center; margin-top: 22px; }
+
+/* ---- Cover (dark). ---- */
+.site-optikal .op-hero { position: relative; display: flex; flex-direction: column; min-height: 540px; padding: 18px 18px 24px; background: var(--op-ink); color: #fff; container-type: inline-size; overflow: hidden; }
+.site-optikal .op-hero::before { content: ""; position: absolute; top: -40%; right: -30%; width: 80%; height: 80%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--s-accent) 26%, transparent), transparent 70%); pointer-events: none; }
+.site-optikal .op-top { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.site-optikal .op-brand { display: flex; align-items: center; gap: 9px; font-size: 26px; min-width: 0; }
+.site-optikal .op-brand span { min-width: 0; }
+.site-optikal .op-brand b { display: block; font-family: "Anton", sans-serif; font-weight: 400; font-size: 17px; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; overflow-wrap: anywhere; }
+.site-optikal .op-brand small { display: block; margin-top: 4px; font-family: "Space Mono", monospace; font-size: 7.5px; font-weight: 700; line-height: 1; letter-spacing: 0.26em; text-transform: uppercase; color: var(--s-accent); }
+.site-optikal .op-logo { width: 34px; height: 34px; object-fit: contain; flex: none; }
+.site-optikal .op-link { flex: none; padding: 9px 15px; border-radius: 99px; border: 1px solid rgb(255 255 255 / 0.4); font-family: "Space Mono", monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.site-optikal .op-stage { position: relative; margin-top: 26px; }
+.site-optikal .op-giant { font-size: clamp(60px, 34cqi, 128px); color: #fff; white-space: nowrap; }
+.site-optikal .op-stage-row { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; align-items: end; margin-top: 20px; }
+.site-optikal .op-media { position: relative; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: #fff; }
+.site-optikal .op-media img { width: 100%; height: 100%; object-fit: cover; }
+.site-optikal .op-badge { position: absolute; left: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 12px; background: var(--s-accent); color: var(--op-ink); }
+.site-optikal .op-badge small { font-family: "Space Mono", monospace; font-size: 7.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; }
+.site-optikal .op-badge b { font-size: 12.5px; font-weight: 700; line-height: 1.05; }
+.site-optikal .op-lead { align-self: center; }
+.site-optikal .op-tag { display: inline-block; font-family: "Space Mono", monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--s-accent); }
+.site-optikal .op-sub { margin: 10px 0 18px; font-size: 13px; line-height: 1.45; color: rgb(255 255 255 / 0.78); }
+.site-optikal .op-nums { position: relative; display: flex; gap: 10px; margin-top: 30px; padding-top: 22px; }
+.site-optikal .op-nums > div { flex: 1; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / 0.28); }
+.site-optikal .op-nums b { display: block; font-family: "Anton", sans-serif; font-weight: 400; font-size: 26px; line-height: 1; }
+.site-optikal .op-nums small { display: block; margin-top: 5px; font-family: "Space Mono", monospace; font-size: 8px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.3; text-transform: uppercase; color: rgb(255 255 255 / 0.7); }
+
+/* ---- Manifesto. ---- */
+.site-optikal .op-manifesto { padding: 40px 18px; }
+.site-optikal .op-man-txt .op-h { margin: 10px 0 14px; }
+.site-optikal .op-man-img { position: relative; margin-top: 24px; aspect-ratio: 16 / 11; border-radius: 20px; overflow: hidden; }
+.site-optikal .op-chip { position: absolute; left: 12px; bottom: 12px; padding: 7px 13px; border-radius: 99px; background: var(--s-accent); color: var(--op-ink); font-family: "Space Mono", monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* ---- Sections (light). ---- */
+.site-optikal .op-sec { padding: 14px 18px 30px; container-type: inline-size; }
+.site-optikal .op-sec-top { margin-bottom: 18px; }
+.site-optikal .op-sec-top .op-h { margin-top: 8px; }
+.site-optikal .op-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.site-optikal .op-card { display: flex; flex-direction: column; }
+.site-optikal .op-card-img { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: 16px; overflow: hidden; background: var(--op-soft); }
+.site-optikal .op-card-img u { position: absolute; top: 9px; right: 11px; font-family: "Space Mono", monospace; font-size: 10px; font-weight: 700; text-decoration: none; color: var(--op-mut); }
+.site-optikal .op-card-txt { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.site-optikal .op-card-txt b { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: 0.01em; }
+.site-optikal .op-card-txt em { flex: none; font-family: "Space Mono", monospace; font-size: 12px; font-weight: 700; font-style: normal; color: var(--s-text); }
+
+/* ---- Lens (dark). ---- */
+.site-optikal .op-lens { margin: 10px 14px; padding: 34px 20px; border-radius: 26px; background: var(--op-ink); color: #fff; text-align: center; container-type: inline-size; }
+.site-optikal .op-label.light { color: rgb(255 255 255 / 0.6); }
+.site-optikal .op-h.light { margin-top: 10px; }
+.site-optikal .op-p.light { color: rgb(255 255 255 / 0.72); }
+.site-optikal .op-lens-badge { position: relative; width: 190px; max-width: 70%; aspect-ratio: 1; margin: 22px auto; border-radius: 50%; overflow: hidden; border: 1.5px solid rgb(255 255 255 / 0.2); }
+.site-optikal .op-lens-badge img { width: 100%; height: 100%; object-fit: cover; }
+.site-optikal .op-lens-badge::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--op-ink) 30%, transparent); }
+.site-optikal .op-v { position: absolute; z-index: 1; top: 12px; left: 0; right: 0; font-family: "Space Mono", monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--s-accent); }
+.site-optikal .op-specs { display: flex; gap: 10px; margin: 20px 0; }
+.site-optikal .op-specs > div { flex: 1; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / 0.22); }
+.site-optikal .op-specs b { display: block; font-family: "Anton", sans-serif; font-weight: 400; font-size: 22px; line-height: 1; }
+.site-optikal .op-specs small { display: block; margin-top: 5px; font-family: "Space Mono", monospace; font-size: 8px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(255 255 255 / 0.68); }
+.site-optikal .op-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
+.site-optikal .op-chip-item { padding: 8px 14px; border-radius: 99px; border: 1px solid rgb(255 255 255 / 0.28); font-family: "Space Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ---- Rail (most wanted). ---- */
+.site-optikal .op-rail { display: flex; gap: 12px; overflow-x: auto; margin: 0 -18px; padding: 2px 18px 6px; scrollbar-width: none; }
+.site-optikal .op-rail::-webkit-scrollbar { display: none; }
+.site-optikal .op-rail-card { flex: none; width: 70%; max-width: 230px; }
+.site-optikal .op-rail-img { display: block; aspect-ratio: 5 / 4; border-radius: 16px; overflow: hidden; background: var(--op-soft); }
+.site-optikal .op-rail-txt { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; margin-top: 10px; }
+.site-optikal .op-rail-txt b { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 16px; text-transform: uppercase; }
+.site-optikal .op-rail-txt small { grid-column: 1; font-size: 11.5px; color: var(--op-mut); }
+.site-optikal .op-rail-txt i { grid-row: 1 / span 2; grid-column: 2; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--s-accent); color: var(--op-ink); }
+
+/* ---- Stats band (dark). ---- */
+.site-optikal .op-stats { display: flex; justify-content: space-around; gap: 10px; margin: 8px 14px; padding: 24px 16px; border-radius: 22px; background: var(--op-ink); color: #fff; text-align: center; }
+.site-optikal .op-stats b { display: block; font-family: "Anton", sans-serif; font-weight: 400; font-size: clamp(26px, 9cqi, 34px); line-height: 1; color: var(--s-accent); }
+.site-optikal .op-stats span { display: block; margin-top: 7px; font-family: "Space Mono", monospace; font-size: 8.5px; font-weight: 700; letter-spacing: 0.05em; line-height: 1.3; text-transform: uppercase; color: rgb(255 255 255 / 0.72); }
+
+/* ---- Steps. ---- */
+.site-optikal .op-steps-sec { padding: 30px 18px; }
+.site-optikal .op-steps-sec .op-h { margin-top: 10px; }
+.site-optikal .op-steps { margin-top: 22px; }
+.site-optikal .op-steps > div { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid var(--op-line); }
+.site-optikal .op-steps > div:last-child { border-bottom: 1px solid var(--op-line); }
+.site-optikal .op-steps em { font-family: "Anton", sans-serif; font-weight: 400; font-size: 24px; font-style: normal; line-height: 1; color: var(--s-accent); }
+.site-optikal .op-steps b { display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 17px; text-transform: uppercase; }
+.site-optikal .op-steps small { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.4; color: var(--op-mut); }
+
+/* ---- Final (lime). ---- */
+.site-optikal .op-final { margin: 10px 0 0; padding: 44px 20px 48px; background: var(--s-accent); color: var(--op-ink); text-align: center; container-type: inline-size; }
+.site-optikal .op-final .op-giant { font-size: clamp(30px, 13cqi, 50px); line-height: 0.92; }
+.site-optikal .op-final p { max-width: 300px; margin: 16px auto 22px; font-size: 13.5px; line-height: 1.5; font-weight: 500; }
+
+/* ---- Footer (dark). ---- */
+.site-optikal .op-footer { position: relative; padding: 34px 18px 26px; background: var(--op-ink); color: #fff; overflow: hidden; container-type: inline-size; }
+.site-optikal .op-footer .op-brand { font-size: 24px; }
+.site-optikal .op-footer p { margin-top: 14px; font-family: "Space Mono", monospace; font-size: 10.5px; letter-spacing: 0.04em; color: rgb(255 255 255 / 0.6); }
+.site-optikal .op-socials { display: flex; gap: 10px; margin-top: 16px; }
+.site-optikal .op-socials a { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.28); font-size: 16px; }
+.site-optikal .op-giant.ghost { margin-top: 20px; color: rgb(255 255 255 / 0.07); white-space: nowrap; line-height: 0.8; }
+.site-optikal .op-giant.sm { white-space: normal; }

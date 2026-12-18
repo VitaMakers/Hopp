@@ -42,6 +42,7 @@ const SITE_CATEGORY_NOTES: [string, string][] = [
   ["Pet", "Modelos para pet shops, banho e tosa e veterinários."],
   ["Fitness", "Modelos para academias, personal trainers e suplementos."],
   ["Beleza", "Modelos para barbearias e salões."],
+  ["Ótica", "Modelos para óticas e lojas de óculos."],
   ["Lojas", "Modelos para lojas de moda e roupas."],
   ["Serviços", "Modelos para reformas, pintura, construção e serviços para casa."],
   ["Negócios", "Modelos para agências, tecnologia e consultorias."],
