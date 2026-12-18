@@ -54,7 +54,7 @@ export type SiteCtx = {
   strip: string[];
   about: { label: string; title: string; body: string; image: string; quote: string; author: string };
   catalog: { label: string; title: string; items: ProductBlock[] };
-  feature: { image: string; image2: string; image3: string; tag: string; big: string; label: string; title: string; text: string; button: string; href: string | null };
+  feature: { image: string; image2: string; image3: string; tag: string; tags: string[]; big: string; label: string; title: string; text: string; button: string; href: string | null };
   links: { label: string; title: string; items: LinkBlock[] };
   hours: { title: string; note: string; days: { label: string; time: string; highlight: boolean; closed: boolean }[] };
   final: { title: string; text: string; button: string; href: string | null };
@@ -103,7 +103,7 @@ export function buildSiteCtx(doc: PageDoc, handle: string | undefined, brand: st
     strip: p.benefits.map(t).filter(Boolean),
     about: { label: t(p.sectionTitle), title: t(p.aboutTitle), body: t(p.about), image: img(p.aboutImageUrl), quote: t(p.quote), author: t(p.credential) },
     catalog: { label: t(p.catalogLabel), title: t(p.catalogTitle), items: visible(doc, "product") },
-    feature: { image: img(p.featureImageUrl), image2: img(p.sizeImageUrl), image3: img(p.heroSlides[1]?.imageUrl ?? ""), tag: t(p.promoBadge), big: t(p.promoDiscount), label: t(p.featureLabel), title: t(p.featureTitle), text: t(p.promoNote), button: t(p.contactLabel), href: linkHref(p.featureUrl) },
+    feature: { image: img(p.featureImageUrl), image2: img(p.sizeImageUrl), image3: img(p.heroSlides[1]?.imageUrl ?? ""), tag: t(p.promoBadge), tags: p.featureTags.map(t).filter(Boolean), big: t(p.promoDiscount), label: t(p.featureLabel), title: t(p.featureTitle), text: t(p.promoNote), button: t(p.contactLabel), href: linkHref(p.featureUrl) },
     links: { label: t(p.linksLabel), title: t(p.linksTitle), items: visible(doc, "link") },
     hours: { title: t(p.hoursTitle), note: t(p.hoursNote), days: p.hours.filter((d) => t(d.label)) },
     final: { title: t(p.ctaTitle), text: t(p.ctaText), button: t(p.ctaButton), href: linkHref(p.promoUrl) },

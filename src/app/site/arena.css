@@ -9,8 +9,8 @@
 .site-arena:has(.ar-footer.recolor) :is(.ar-tint, .ar-photo)::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, color-mix(in srgb, var(--s-accent) 80%, transparent), color-mix(in srgb, var(--ar-deep) 88%, transparent)); mix-blend-mode: multiply; }
 
 /* Cover. */
-.site-arena .ar-hero { position: relative; display: flex; flex-direction: column; min-height: 660px; background: linear-gradient(180deg, color-mix(in srgb, var(--s-accent) 92%, #000) 0%, color-mix(in srgb, var(--s-accent) 78%, #000) 38%, var(--ar-night) 100%); color: #fff; overflow: hidden; }
-.site-arena .ar-photo { position: absolute; inset: auto 0 0 0; height: 50%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%); }
+.site-arena .ar-hero { position: relative; display: flex; flex-direction: column; min-height: 720px; background: linear-gradient(180deg, color-mix(in srgb, var(--s-accent) 92%, #000) 0%, color-mix(in srgb, var(--s-accent) 78%, #000) 38%, var(--ar-night) 100%); color: #fff; overflow: hidden; }
+.site-arena .ar-photo { position: absolute; inset: auto 0 0 0; height: 60%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%); mask-image: linear-gradient(180deg, transparent 0%, #000 30%); }
 .site-arena .ar-photo img { width: 100%; height: 100%; object-fit: cover; }
 .site-arena .ar-hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 22%; pointer-events: none; background: linear-gradient(0deg, color-mix(in srgb, var(--ar-night) 82%, transparent), transparent); }
 .site-arena .ar-bar { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 18px 0; }
@@ -135,3 +135,22 @@
 .site-arena .ar-socials a { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 9px; border: 1px solid rgb(255 255 255 / 0.4); }
 .site-arena .ar-socials svg { width: 15px; height: 15px; }
 .site-arena .ar-giant.ghost { margin: 20px -4px -0.14em; font-size: clamp(54px, 23cqi, 108px); font-style: italic; color: color-mix(in srgb, var(--s-accent) 60%, transparent); }
+
+
+/* Facility zone numbers (03 Áreas de treino / 01 ...). */
+.site-arena .ar-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 10px; margin-top: 16px; padding: 16px 6px; border-radius: 14px; background: var(--ar-card); }
+.site-arena .ar-zones > div { padding: 0 8px; text-align: center; border-left: 1px solid var(--ar-line); min-width: 0; }
+.site-arena .ar-zones > div:first-child { border-left: 0; }
+.site-arena .ar-zones b { display: block; font-size: 26px; font-weight: 700; line-height: 1; color: var(--ar-deep); }
+.site-arena .ar-zones small { display: block; margin-top: 5px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.3; text-transform: uppercase; color: var(--ar-mut); }
+
+/* "Alcance seus objetivos" — two tall image cards. */
+.site-arena .ar-goals { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.site-arena .ar-goal { position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; color: #fff; }
+.site-arena .ar-goal .ar-tint { position: absolute; inset: 0; }
+.site-arena .ar-goal .ar-tint::before { content: ""; position: absolute; z-index: 1; inset: 40% 0 0; background: linear-gradient(0deg, rgb(0 0 0 / 0.82), transparent); }
+.site-arena .ar-goal .ar-tint img { width: 100%; height: 100%; object-fit: cover; }
+.site-arena .ar-goal-txt { position: absolute; z-index: 2; left: 14px; right: 44px; bottom: 14px; }
+.site-arena .ar-goal-txt b { display: block; font-size: 16px; font-weight: 700; line-height: 1.12; }
+.site-arena .ar-goal-txt small { display: block; margin-top: 4px; font-size: 10.5px; opacity: 0.9; }
+.site-arena .ar-goal > i { position: absolute; z-index: 2; right: 12px; bottom: 14px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--ar-deep); font-size: 13px; }
