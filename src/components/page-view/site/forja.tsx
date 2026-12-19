@@ -226,8 +226,8 @@ export const forja: SiteRender = (c) => {
               ))}
             </div>
           ) : null}
-          <Act c={c} to={c.hero.cta2} id="cta2" className="fj-cta">
-            <span>{c.hero.cta2.label}</span> <ArrowRight />
+          <Act c={c} to={c.catalog.more} id="catalog-all" className="fj-cta">
+            <span>{c.catalog.more.label}</span> <ArrowRight />
           </Act>
         </div>
       ) : null,

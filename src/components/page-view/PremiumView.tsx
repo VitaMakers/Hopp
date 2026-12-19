@@ -410,7 +410,7 @@ function Spotlight({ doc, handle, plan, extra }: Props) {
                 </a>
               ))}
             </nav>
-            {site ? (
+            {site && premium.siteLabel.trim() ? (
               <a
                 className="spotlight-site"
                 href={site}
@@ -418,7 +418,7 @@ function Spotlight({ doc, handle, plan, extra }: Props) {
                 rel="noopener noreferrer"
                 onClick={() => track(handle, { kind: "social_click", target: "website" })}
               >
-                {premium.siteLabel || "MEU SITE"}
+                {premium.siteLabel}
               </a>
             ) : null}
           </div>
@@ -1068,9 +1068,9 @@ function StorePromo({ premium, brand, handle }: { premium: PremiumFields; brand:
             <button type="button" className="store-promo-btn" onClick={activate}>
               {copied ? "Copiado!" : revealed ? "Copiar" : premium.promoButton || "ATIVAR"} <span aria-hidden>{copied ? "✓" : "→"}</span>
             </button>
-          ) : (
+          ) : !premium.promoButton.trim() ? null : (
             <a className="store-promo-btn" href={href ?? "#"} target="_blank" rel="noopener noreferrer" onClick={() => href && track(handle, { kind: "block_click", blockId: "promo", target: href })}>
-              {premium.promoButton || "ATIVAR"} <span aria-hidden>→</span>
+              {premium.promoButton} <span aria-hidden>→</span>
             </a>
           )}
         </div>
@@ -1298,9 +1298,9 @@ function Lookbook({ doc, handle, plan, extra }: Props) {
                 {slide?.price ? <span className="look-chip-price">{slide.price}</span> : null}
               </a>
             ) : null}
-            {siteHref ? (
+            {siteHref && premium.siteLabel.trim() ? (
               <a className="look-hero-cta" href={siteHref} target="_blank" rel="noopener noreferrer" onClick={() => track(handle, { kind: "social_click", target: "website" })}>
-                {premium.siteLabel || "Ver coleção"} <span aria-hidden>→</span>
+                {premium.siteLabel} <span aria-hidden>→</span>
               </a>
             ) : null}
           </div>
@@ -1417,9 +1417,9 @@ function LookPromo({ premium, handle, hideBenefits }: { premium: PremiumFields; 
           <button type="button" className="look-promo-btn" onClick={activate}>
             {copied ? "Cupom copiado ✓" : revealed ? `Copiar ${code}` : premium.promoButton || "Pegar cupom"}
           </button>
-        ) : href ? (
+        ) : href && premium.promoButton.trim() ? (
           <a className="look-promo-btn" href={href} target="_blank" rel="noopener noreferrer" onClick={() => track(handle, { kind: "block_click", blockId: "promo", target: href })}>
-            {premium.promoButton || "Ver ofertas"}
+            {premium.promoButton}
           </a>
         ) : null}
         {code && revealed ? (
@@ -1576,9 +1576,9 @@ function Dropz({ doc, handle, plan, extra }: Props) {
               </div>
             </div>
           ) : null}
-          {buyHref ? (
+          {buyHref && premium.promoButton.trim() ? (
             <a className="dropz-buy" href={buyHref} target="_blank" rel="noopener noreferrer" onClick={() => track(handle, { kind: "block_click", blockId: "buy", target: buyHref })}>
-              {premium.promoButton || "Comprar agora"} <span aria-hidden>→</span>
+              {premium.promoButton} <span aria-hidden>→</span>
             </a>
           ) : null}
           {premium.benefits.length ? (
@@ -1683,9 +1683,9 @@ function Promo({ doc, handle, plan, extra }: Props) {
               ))}
             </h1>
             {profile.bio ? <p className="promo-lead">{profile.bio}</p> : null}
-            {ctaHref || premium.promoButton ? (
+            {premium.promoButton.trim() ? (
               <a className="promo-cta" href={ctaHref ?? "#"} target="_blank" rel="noopener noreferrer" onClick={() => ctaHref && track(handle, { kind: "block_click", blockId: "cta", target: ctaHref })}>
-                {premium.promoButton || "COMPRAR AGORA"}
+                {premium.promoButton}
               </a>
             ) : null}
           </div>
@@ -1807,9 +1807,9 @@ function Menu({ doc, handle, plan, extra }: Props) {
             ))}
           </section>
         ) : null}
-        {!isHidden("premium:promo") && (ctaHref || premium.promoButton) ? (
+        {!isHidden("premium:promo") && premium.promoButton.trim() ? (
           <a className="menu-cta" href={ctaHref ?? "#"} target="_blank" rel="noopener noreferrer" onClick={() => ctaHref && track(handle, { kind: "block_click", blockId: "cta", target: ctaHref })}>
-            {premium.promoButton || "Reservar mesa"}
+            {premium.promoButton}
           </a>
         ) : null}
         {socials.length ? (
@@ -1983,9 +1983,9 @@ function Bistro({ doc, handle, plan, extra }: Props) {
         <section className="bistro-band bistro-cream bistro-order" data-edit="premium:feature">
           {premium.featureLabel ? <span className="bistro-eyebrow bistro-eyebrow-wine">{premium.featureLabel}</span> : null}
           {premium.featureTitle ? <h2 className="bistro-heading bistro-heading-wine">{premium.featureTitle}</h2> : null}
-          {orderHref || premium.promoButton ? (
+          {premium.promoButton.trim() ? (
             <a className="bistro-order-btn" href={orderHref ?? "#"} target="_blank" rel="noopener noreferrer" onClick={() => orderHref && track(handle, { kind: "block_click", blockId: "order", target: orderHref })}>
-              {premium.promoButton || "Faça seu pedido"} <span aria-hidden>→</span>
+              {premium.promoButton} <span aria-hidden>→</span>
             </a>
           ) : null}
         </section>

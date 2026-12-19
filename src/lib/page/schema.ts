@@ -312,6 +312,12 @@ export const themeSchema = z.object({
   accent: color.default("#3b6ef5"),
   headingFont: z.enum(["same", ...FONTS]).default("same"),
   premium: z.enum(PREMIUM_DESIGNS).default(""),
+  // "site" family, optional (empty = the design's own look): colour of the
+  // cards and contrasting bands, colour of the text on the buttons, and a
+  // shape for the model's buttons.
+  surface: optionalColor,
+  accentText: optionalColor,
+  siteButtonShape: z.enum(["", ...BUTTON_SHAPES]).default(""),
 });
 
 // Page texts only the premium designs use.
@@ -431,6 +437,24 @@ export const premiumFieldsSchema = z.object({
   ctaTitle: z.string().max(160).default(""),
   ctaText: z.string().max(300).default(""),
   ctaButton: z.string().max(40).default(""),
+  // Own link of the closing button. null = the cover's main button link
+  // (pages made before this field keep working the same).
+  ctaUrl: z.string().max(2000).nullable().default(null),
+  // "See all" button under the showcase. null = the cover's second button
+  // (as before); "" hides it.
+  catalogButton: z.string().max(40).nullable().default(null),
+  catalogUrl: z.string().max(2000).nullable().default(null),
+  // Buttons the owner adds freely (the "Botões" part of the site family).
+  extraButtons: z
+    .array(
+      z.object({
+        label: z.string().max(40).default(""),
+        url: z.string().max(2000).default(""),
+        style: z.enum(["fill", "outline"]).default("fill"),
+      }),
+    )
+    .max(8)
+    .default([]),
 });
 
 export const PREMIUM_DEFAULTS = premiumFieldsSchema.parse({});

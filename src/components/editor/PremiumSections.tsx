@@ -11,6 +11,7 @@ import { ListField, TextArea, TextField, Toggle } from "./fields";
 import { UploadButton } from "./UploadButton";
 import { VideoUploadButton } from "./VideoUploadButton";
 import { applyPatch, type DocChange, type Patch } from "./types";
+import { sitePartOrder } from "../page-view/site/kit";
 
 // Premium designs keep their content in doc.premium / doc.theme / doc.profile
 // (not in blocks). This module exposes that same editing — unchanged — as a
@@ -33,6 +34,7 @@ const STORE_SECTIONS: PremiumSection[] = [
 // The "site" family (landing-style models): the same parts for every design.
 const SITE_SECTIONS: PremiumSection[] = [
   { id: "premium:hero", label: "Capa e chamada" },
+  { id: "premium:buttons", label: "Botões" },
   { id: "premium:stats", label: "Números" },
   { id: "premium:nav", label: "Categorias e faixa" },
   { id: "premium:text", label: "Sobre e depoimento" },
@@ -148,6 +150,8 @@ export function premiumSectionSummary(id: string, doc: PageDoc): string {
     switch (id) {
       case "premium:hero":
         return p.heading.split("\n")[0] || "Foto, título e botões";
+      case "premium:buttons":
+        return p.extraButtons.length ? p.extraButtons.map((b) => b.label).filter(Boolean).join(" · ") || "Botões sem texto" : "Nenhum botão (adicione quantos quiser)";
       case "premium:stats": {
         const items = doc.blocks.find((b) => b.type === "stats")?.items ?? [];
         return items.length ? items.map((i) => i.value).filter(Boolean).join(" · ") : "Sem números";
@@ -305,6 +309,42 @@ function ColorInputs({ doc, setTheme }: { doc: PageDoc; setTheme: (patch: Partia
             </label>
           ))}
       </div>
+      {isSite(design) ? (
+        <>
+          <div className="grid grid-cols-2 gap-3">
+            {SURFACE_DESIGNS.includes(design) ? <OptionalColor label="Cartões e faixas" value={doc.theme.surface} onChange={(surface) => setTheme({ surface })} /> : null}
+            <OptionalColor label="Texto dos botões" value={doc.theme.accentText} onChange={(accentText) => setTheme({ accentText })} />
+          </div>
+          <Choice
+            label="Formato dos botões"
+            value={doc.theme.siteButtonShape || "own"}
+            options={{ own: "Do modelo", square: "Reto", rounded: "Arredondado", pill: "Pílula" }}
+            onChange={(v) => setTheme({ siteButtonShape: v === "own" ? "" : v })}
+          />
+        </>
+      ) : null}
+    </div>
+  );
+}
+
+// Designs with their own card/band colour the owner can replace.
+const SURFACE_DESIGNS: string[] = ["optikal", "lume"];
+
+// A colour that can be left automatic (empty = the model's own).
+function OptionalColor({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
+  return (
+    <div className="flex flex-col gap-1 text-sm font-medium text-stone-700">
+      {label}
+      <div className="flex items-center gap-2">
+        <input type="color" aria-label={label} value={value || "#888888"} onChange={(e) => onChange(e.target.value)} className={`h-10 w-14 cursor-pointer rounded-lg ring-1 ring-stone-300 ${value ? "" : "opacity-40"}`} />
+        {value ? (
+          <button type="button" onClick={() => onChange("")} className="text-xs text-stone-500 underline">
+            Automático
+          </button>
+        ) : (
+          <span className="text-xs text-stone-500">Automático</span>
+        )}
+      </div>
     </div>
   );
 }
@@ -371,6 +411,12 @@ function HeroFields({ doc, setPremium, design }: { doc: PageDoc; setPremium: (pa
   const isVideo = p.heroType === "video";
   return (
     <div className="flex flex-col gap-3">
+      {design === "lookbook" ? (
+        <div className="grid grid-cols-2 gap-3">
+          <TextField label="Botão da capa (vazio = sem botão)" value={p.siteLabel} maxLength={40} onChange={(siteLabel) => setPremium({ siteLabel })} />
+          <TextField label="Link do botão" type="url" value={p.siteUrl} maxLength={2000} onChange={(siteUrl) => setPremium({ siteUrl })} />
+        </div>
+      ) : null}
       <Choice
         label="Tipo de capa"
         value={p.heroType}
@@ -852,11 +898,15 @@ function ClinicFields({ id, doc, onChange, setPremium }: { id: string; doc: Page
 }
 
 // Designs whose highlight part draws a second picture.
-const SITE_SECOND_IMAGE = ["pele", "arena", "ambiente"];
+const SITE_SECOND_IMAGE = ["pele", "arena"];
+// Designs that draw a "see all" button under the showcase.
+const CATALOG_MORE: string[] = ["arena", "morada", "optikal", "pele", "forja"];
+// Designs that show the "Quem disse" line as a button.
+const CREDENTIAL_AS_BUTTON: string[] = ["optikal", "vigor"];
 
 // Editing controls of the "site" family: one card per part, the same for
 // every design of the family. An empty field simply isn't drawn on the page.
-function SiteFields({ id, doc, onChange, setPremium }: { id: string; doc: PageDoc; onChange: DocChange; setPremium: (patch: Patch<PageDoc["premium"]>) => void }) {
+function SiteFields({ id, doc, onChange, setPremium, plan }: { id: string; doc: PageDoc; onChange: DocChange; setPremium: (patch: Patch<PageDoc["premium"]>) => void; plan?: string }) {
   const p = doc.premium;
   const hint = (text: string) => <p className="text-xs text-stone-500">{text}</p>;
   const addRow = "self-start rounded-lg border border-dashed border-stone-300 px-3 py-1.5 text-sm text-stone-600";
@@ -912,6 +962,7 @@ function SiteFields({ id, doc, onChange, setPremium }: { id: string; doc: PageDo
           <TextField label="Link do segundo botão" type="url" value={p.siteUrl} maxLength={2000} onChange={(siteUrl) => setPremium({ siteUrl })} />
         </div>
         {linkHint}
+        {hint("Apague o texto de um botão para tirá-lo da página. Para mais botões, use a parte Botões.")}
         <p className="text-sm font-medium text-stone-700">Cartão em destaque na capa</p>
         <div className="grid grid-cols-2 gap-3">
           <TextField label="Etiqueta" value={slide.productLabel} maxLength={20} onChange={(productLabel) => setSlide({ productLabel })} />
@@ -920,6 +971,51 @@ function SiteFields({ id, doc, onChange, setPremium }: { id: string; doc: PageDo
         <TextField label="Nome" value={slide.productName} maxLength={60} onChange={(productName) => setSlide({ productName })} />
         <TextField label="Link do cartão" type="url" value={slide.url} maxLength={2000} onChange={(url) => setSlide({ url })} />
         {hint("Deixe o nome vazio para não mostrar o cartão.")}
+      </div>
+    );
+  }
+
+  if (id === "premium:buttons") {
+    const list = p.extraButtons;
+    const setButton = (index: number, patch: Partial<(typeof list)[number]>) => setPremium({ extraButtons: list.map((b, i) => (i === index ? { ...b, ...patch } : b)) });
+    const move = (index: number, to: number) => {
+      if (to < 0 || to >= list.length) return;
+      const next = [...list];
+      const [item] = next.splice(index, 1);
+      next.splice(to, 0, item);
+      setPremium({ extraButtons: next });
+    };
+    return (
+      <div className="flex flex-col gap-3">
+        {list.map((button, index) => (
+          <div key={index} className="flex flex-col gap-2 rounded-lg bg-stone-50 p-2.5">
+            <div className="grid grid-cols-2 gap-2">
+              <TextField label={`Botão ${index + 1}`} value={button.label} maxLength={40} onChange={(label) => setButton(index, { label })} />
+              <TextField label="Link" type="url" value={button.url} maxLength={2000} onChange={(url) => setButton(index, { url })} />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Choice label="" value={button.style} options={{ fill: "Cheio", outline: "Contorno" }} onChange={(style) => setButton(index, { style })} />
+              <span className="flex gap-3 text-xs">
+                <button type="button" disabled={index === 0} onClick={() => move(index, index - 1)} className="text-stone-600 disabled:opacity-30" aria-label="Subir">
+                  ↑
+                </button>
+                <button type="button" disabled={index === list.length - 1} onClick={() => move(index, index + 1)} className="text-stone-600 disabled:opacity-30" aria-label="Descer">
+                  ↓
+                </button>
+                <button type="button" onClick={() => setPremium({ extraButtons: list.filter((_, i) => i !== index) })} className="text-red-500">
+                  Remover
+                </button>
+              </span>
+            </div>
+          </div>
+        ))}
+        {list.length < 8 ? (
+          <button type="button" onClick={() => setPremium({ extraButtons: [...list, { label: "", url: "", style: list.length ? "outline" : "fill" }] })} className={addRow}>
+            + Adicionar botão
+          </button>
+        ) : null}
+        {linkHint}
+        {hint("Até 8 botões, com a cor de Destaque. Arraste esta parte para colocá-los onde quiser na página.")}
       </div>
     );
   }
@@ -989,7 +1085,14 @@ function SiteFields({ id, doc, onChange, setPremium }: { id: string; doc: PageDo
         <TextField label="Imagem (link ou envie)" type="url" value={p.aboutImageUrl} placeholder="https://..." onChange={(aboutImageUrl) => setPremium({ aboutImageUrl })} />
         <UploadButton label="Enviar imagem" onUploaded={(aboutImageUrl) => setPremium({ aboutImageUrl })} />
         <TextArea label="Depoimento" value={p.quote} maxLength={200} onChange={(quote) => setPremium({ quote })} />
-        <TextField label="Quem disse (nome · cargo)" value={p.credential} maxLength={80} onChange={(credential) => setPremium({ credential })} />
+        {CREDENTIAL_AS_BUTTON.includes(doc.theme.premium) ? (
+          <>
+            <TextField label="Botão do texto (vazio = sem botão)" value={p.credential} maxLength={80} onChange={(credential) => setPremium({ credential })} />
+            {hint(doc.theme.premium === "vigor" ? "Usa o link do botão principal da capa." : "Usa o link do segundo botão da capa.")}
+          </>
+        ) : (
+          <TextField label="Quem disse (nome · cargo)" value={p.credential} maxLength={80} onChange={(credential) => setPremium({ credential })} />
+        )}
       </div>
     );
   }
@@ -1000,6 +1103,15 @@ function SiteFields({ id, doc, onChange, setPremium }: { id: string; doc: PageDo
         <TextField label="Etiqueta" value={p.catalogLabel} maxLength={60} onChange={(catalogLabel) => setPremium({ catalogLabel })} />
         <TextArea label="Título (uma linha por trecho)" value={p.catalogTitle} maxLength={160} onChange={(catalogTitle) => setPremium({ catalogTitle })} />
         {hint("Cada item da vitrine é um bloco Produto (em Blocos, logo abaixo): foto, etiqueta, título, descrição, preço e link. Adicione, apague e arraste por lá.")}
+        {CATALOG_MORE.includes(doc.theme.premium) ? (
+          <>
+            <div className="grid grid-cols-2 gap-3">
+              <TextField label="Botão abaixo da vitrine" value={p.catalogButton ?? p.siteLabel} maxLength={40} onChange={(catalogButton) => setPremium({ catalogButton })} />
+              <TextField label="Link desse botão" type="url" value={p.catalogUrl ?? p.siteUrl} maxLength={2000} onChange={(catalogUrl) => setPremium({ catalogUrl })} />
+            </div>
+            {hint("Apague o texto para tirar o botão.")}
+          </>
+        ) : null}
       </div>
     );
   }
@@ -1038,6 +1150,8 @@ function SiteFields({ id, doc, onChange, setPremium }: { id: string; doc: PageDo
         <TextField label="Texto" value={p.promoNote} maxLength={80} onChange={(promoNote) => setPremium({ promoNote })} />
         {doc.theme.premium === "arena" ? (
           <ListField label="Áreas (número + nome, ex.: 03 Áreas de treino) — separe por vírgula, até 3" value={p.featureTags} max={3} itemMax={20} onChange={(featureTags) => setPremium({ featureTags })} />
+        ) : doc.theme.premium === "optikal" ? (
+          <ListField label="Etiquetas (separe por vírgula, até 5)" value={p.featureTags} max={5} itemMax={20} onChange={(featureTags) => setPremium({ featureTags })} />
         ) : null}
         <div className="grid grid-cols-2 gap-3">
           <TextField label="Texto do botão" value={p.contactLabel} maxLength={60} onChange={(contactLabel) => setPremium({ contactLabel })} />
@@ -1096,9 +1210,17 @@ function SiteFields({ id, doc, onChange, setPremium }: { id: string; doc: PageDo
     <div className="flex flex-col gap-3">
       <TextArea label="Título" value={p.ctaTitle} maxLength={160} onChange={(ctaTitle) => setPremium({ ctaTitle })} />
       <TextArea label="Texto" value={p.ctaText} maxLength={300} onChange={(ctaText) => setPremium({ ctaText })} />
-      <TextField label="Texto do botão" value={p.ctaButton} maxLength={40} onChange={(ctaButton) => setPremium({ ctaButton })} />
-      {hint("O botão usa o mesmo link do botão principal da capa.")}
+      <div className="grid grid-cols-2 gap-3">
+        <TextField label="Texto do botão" value={p.ctaButton} maxLength={40} onChange={(ctaButton) => setPremium({ ctaButton })} />
+        <TextField label="Link do botão" type="url" value={p.ctaUrl ?? p.promoUrl} maxLength={2000} onChange={(ctaUrl) => setPremium({ ctaUrl })} />
+      </div>
+      {hint("Apague o texto do botão para tirá-lo da página.")}
       <TextField label="Texto do rodapé (vazio = nome e ano)" value={p.footer} maxLength={80} onChange={(footer) => setPremium({ footer })} />
+      {canHideBrand(plan) ? (
+        <Toggle label="Mostrar o rodapé" checked={!p.hideFooter} onChange={(on) => setPremium({ hideFooter: !on })} />
+      ) : (
+        hint("Esconder o rodapé é do plano Profissional.")
+      )}
     </div>
   );
 }
@@ -1123,7 +1245,7 @@ export function PremiumSectionBody({ id, doc, onChange, plan }: { id: string; do
       </div>
     );
   }
-  if (isSite(design) && id !== "premium:colors") return <SiteFields id={id} doc={doc} onChange={onChange} setPremium={setPremium} />;
+  if (isSite(design) && id !== "premium:colors") return <SiteFields id={id} doc={doc} onChange={onChange} setPremium={setPremium} plan={plan} />;
   if (design === "clinic" && id !== "premium:colors") return <ClinicFields id={id} doc={doc} onChange={onChange} setPremium={setPremium} />;
   switch (id) {
     case "premium:colors":
@@ -1329,7 +1451,8 @@ export function PremiumSectionsEditor({
   const baseSections = getPremiumSections(design).filter((s) => s.id !== "premium:colors");
   // Only designs whose render reads premium.partOrder can be reordered.
   const canReorder = REORDERABLE_DESIGNS.includes(design);
-  const order = doc.premium.partOrder;
+  // Site models: the same order the page uses (new parts land where they belong).
+  const order = isSite(design) ? sitePartOrder(doc.premium.partOrder) : doc.premium.partOrder;
   const sections =
     canReorder && order.length
       ? [...baseSections].sort((a, b) => {

@@ -4,7 +4,7 @@ import { Fragment } from "react";
 import { APP_NAME } from "@/lib/env";
 import type { PageDoc } from "@/lib/page/schema";
 import { footerHidden, textOn } from "../PremiumView";
-import { buildSiteCtx, SITE_PARTS, type SiteNodes } from "./kit";
+import { buildSiteCtx, SiteButtons, sitePartOrder, type SiteNodes } from "./kit";
 import { SITE_RENDERS } from "./designs";
 
 // Shell of the "site" family: builds the shared content, asks the chosen
@@ -17,15 +17,25 @@ export function SiteView({ doc, handle, plan, extra }: { doc: PageDoc; handle?: 
   const { theme, premium } = doc;
   const brand = doc.profile.name || APP_NAME;
   const ctx = buildSiteCtx(doc, handle, brand);
-  const nodes = render(ctx);
-  const order = [...premium.partOrder.filter((id) => SITE_PARTS.includes(id)), ...SITE_PARTS.filter((id) => !premium.partOrder.includes(id))];
+  const nodes: SiteNodes = { buttons: <SiteButtons c={ctx} />, ...render(ctx) };
+  const order = sitePartOrder(premium.partOrder);
   const dark = textOn(theme.background) === "#ffffff";
   const footer = footerHidden(doc, plan) ? null : nodes.footer;
   return (
     <div className="site-wrap" style={{ "--s-bg": theme.background } as React.CSSProperties}>
     <div
-      className={`vita-premium site site-${design} ${dark ? "site-dark" : "site-light"}`}
-      style={{ "--s-bg": theme.background, "--s-text": theme.text, "--s-accent": theme.accent, "--s-on-accent": textOn(theme.accent) === "#ffffff" ? "#ffffff" : "#111111" } as React.CSSProperties}
+      className={`vita-premium site site-${design} ${dark ? "site-dark" : "site-light"}${theme.siteButtonShape ? ` s-shape-${theme.siteButtonShape}` : ""}`}
+      style={
+        {
+          "--s-bg": theme.background,
+          "--s-text": theme.text,
+          "--s-accent": theme.accent,
+          "--s-on-accent": theme.accentText || (textOn(theme.accent) === "#ffffff" ? "#ffffff" : "#111111"),
+          // Only set when the owner picked them, so each design keeps its own
+          // colours otherwise (the CSS falls back to them).
+          ...(theme.surface ? { "--s-surface": theme.surface, "--s-on-surface": textOn(theme.surface) === "#ffffff" ? "#ffffff" : "#111111" } : {}),
+        } as React.CSSProperties
+      }
     >
       {order.map((id) => {
         if (premium.hiddenParts.includes(id)) return null;

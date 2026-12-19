@@ -139,8 +139,8 @@ export const optikal: SiteRender = (c) => {
             </div>
           ) : null}
           <div className="op-center">
-            <Act c={c} to={c.hero.cta2} id="catalog-all" className="op-btn dark">
-              {c.hero.cta2.label}
+            <Act c={c} to={c.catalog.more} id="catalog-all" className="op-btn dark">
+              {c.catalog.more.label}
               <i>
                 <ArrowRight />
               </i>

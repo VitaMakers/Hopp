@@ -94,13 +94,13 @@ export const morada: SiteRender = (c) => {
             </h1>
           ) : null}
           {c.hero.sub ? <p className="mo-lead">{c.hero.sub}</p> : null}
-          {c.hero.cta2.label || contact.label ? (
+          {c.hero.cta2.label || c.hero.cta.label ? (
             <div className="mo-btns">
               <Act c={c} to={c.hero.cta2} id="cta2" className="mo-btn line">
                 {c.hero.cta2.label} <ArrowUp />
               </Act>
-              <Act c={c} to={contact} id="cta" className="mo-btn">
-                {contact.label} <ArrowUp />
+              <Act c={c} to={c.hero.cta} id="cta" className="mo-btn">
+                {c.hero.cta.label} <ArrowUp />
               </Act>
             </div>
           ) : null}
@@ -148,8 +148,8 @@ export const morada: SiteRender = (c) => {
             </div>
           ) : null}
           <div className="mo-center">
-            <Act c={c} to={c.hero.cta2} id="catalog-all" className="mo-btn dark">
-              {c.hero.cta2.label} <ArrowUp />
+            <Act c={c} to={c.catalog.more} id="catalog-all" className="mo-btn dark">
+              {c.catalog.more.label} <ArrowUp />
             </Act>
           </div>
         </div>
@@ -300,8 +300,8 @@ export const morada: SiteRender = (c) => {
           ) : null}
           {cats.length ? (
             <div className="mo-center">
-              <Act c={c} to={c.hero.cta2} id="nav-all" className="mo-btn dark sm">
-                {c.hero.cta2.label} <ArrowUp />
+              <Act c={c} to={c.catalog.more} id="nav-all" className="mo-btn dark sm">
+                {c.catalog.more.label} <ArrowUp />
               </Act>
             </div>
           ) : null}
