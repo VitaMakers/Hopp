@@ -15,7 +15,7 @@ export default async function PublicFormPage({ params }: Params) {
   if (!form) notFound();
   return (
     <div className="vita-original contents">
-      <FormView config={form.config} code={(await params).code} />
+      <FormView config={form.config} code={(await params).code} owner={form.ownerName} />
     </div>
   );
 }

@@ -14,6 +14,16 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   // The page asks for none of these device capabilities.
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+  // Content-Security-Policy: the directives that can't break the owners'
+  // pages (their pixels, videos and embeds keep working) but close whole
+  // attack classes: no plugins/<object>, no <base> hijack that would redirect
+  // every relative script, no framing by other sites, and no mixed content.
+  {
+    key: "Content-Security-Policy",
+    value: ["object-src 'none'", "base-uri 'self'", "frame-ancestors 'self'", "upgrade-insecure-requests"].join("; "),
+  },
+  // Isolate the browsing context from cross-origin windows it opens/opens it.
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
 ];
 
 const nextConfig: NextConfig = {

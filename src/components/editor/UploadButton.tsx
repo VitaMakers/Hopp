@@ -29,7 +29,7 @@ function hasTransparency(ctx: CanvasRenderingContext2D, width: number, height: n
 // Vector and animated formats pass through; so does anything we can't shrink.
 async function processImage(file: File): Promise<Blob> {
   const type = file.type;
-  if (type === "image/svg+xml" || type === "image/gif") return file;
+  if (type === "image/gif") return file;
   const bitmap = await createImageBitmap(file).catch(() => null);
   if (!bitmap) return file;
   const scale = Math.min(1, MAX_DIM / Math.max(bitmap.width, bitmap.height));
@@ -55,6 +55,8 @@ async function processImage(file: File): Promise<Blob> {
 // Shared image-upload logic: compresses in the browser, uploads to Supabase
 // storage and returns the public URL. Reused by the button and the clickable
 // avatar circle, so both behave exactly the same.
+const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif", "image/avif"];
+
 export function useImageUpload(onUploaded: (url: string) => void) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -65,6 +67,12 @@ export function useImageUpload(onUploaded: (url: string) => void) {
     if (inputRef.current) inputRef.current.value = "";
     if (!file) return;
     setError(null);
+    // Raster images only. SVG can carry scripts, so it is refused here and by
+    // the storage bucket (see migration 0020).
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      setError("Use uma imagem JPG, PNG, WEBP, GIF ou AVIF.");
+      return;
+    }
     if (file.size > MAX_INPUT_MB * 1024 * 1024) {
       setError(`Imagem muito grande (máx. ${MAX_INPUT_MB}MB).`);
       return;
@@ -120,7 +128,7 @@ export function UploadButton({ onUploaded, label = "Enviar imagem" }: { onUpload
         </span>
         {busy ? "Enviando..." : label}
       </button>
-      <input ref={inputRef} type="file" accept="image/*" className="sr-only" onChange={handle} />
+      <input ref={inputRef} type="file" accept={ALLOWED_TYPES.join(",")} className="sr-only" onChange={handle} />
       {error ? <p className="text-xs text-red-600">{error}</p> : null}
     </div>
   );

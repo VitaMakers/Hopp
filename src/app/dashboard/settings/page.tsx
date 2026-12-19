@@ -156,6 +156,18 @@ export default async function SettingsPage({
         </div>
       </section>
 
+      <section className="rounded-xl bg-white p-5 ring-1 ring-stone-200">
+        <h2 className="font-semibold">Seus dados (LGPD)</h2>
+        <p className="mt-1 text-sm text-stone-600">
+          Baixe uma cópia de tudo o que a sua conta guarda: páginas, clientes, links, contatos, respostas de formulários e métricas.
+        </p>
+        {/* A plain link: it is a file download, not a page navigation. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/dashboard/settings/export" download className="mt-3 inline-block rounded-lg border border-stone-300 px-4 py-2 text-sm font-semibold text-stone-900 hover:border-stone-500">
+          Baixar meus dados
+        </a>
+      </section>
+
       <p className="text-center text-xs text-stone-400">
         <Link href="/privacidade" className="underline">Política de Privacidade</Link>
         {" · "}

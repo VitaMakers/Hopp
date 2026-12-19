@@ -125,8 +125,10 @@ export async function POST(request: Request) {
     const lat = Number(request.headers.get("x-vercel-ip-latitude"));
     const lon = Number(request.headers.get("x-vercel-ip-longitude"));
     if (Number.isFinite(lat) && Number.isFinite(lon) && (lat !== 0 || lon !== 0) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
-      position.lat = Math.round(lat * 100) / 100;
-      position.lon = Math.round(lon * 100) / 100;
+      // LGPD (data minimisation): one decimal place is ~11 km — enough to put
+      // the visit on the city map, never enough to point at a street.
+      position.lat = Math.round(lat * 10) / 10;
+      position.lon = Math.round(lon * 10) / 10;
     }
   }
 

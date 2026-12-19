@@ -5,6 +5,16 @@ import type { PageDoc } from "@/lib/page/schema";
 // enforces it); checking again here keeps this file safe on its own.
 const clean = (id: string | undefined) => (id && /^[A-Za-z0-9_-]{4,40}$/.test(id) ? id : "");
 
+// The third-party services the page would load, named for the consent notice.
+export function pixelServices(ids: PageDoc["integrations"]): string[] {
+  return [
+    clean(ids.metaPixel) && "Meta",
+    clean(ids.tiktokPixel) && "TikTok",
+    clean(ids.googleAnalytics) && "Google",
+    clean(ids.clarity) && "Microsoft Clarity",
+  ].filter((name): name is string => !!name);
+}
+
 // Loads the owner's own measurement accounts on the published page: each
 // service gets its standard snippet, started with the owner's id, and counts
 // the page view. Button clicks are forwarded from track.ts.

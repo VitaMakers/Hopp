@@ -19,6 +19,9 @@ function newId(): string {
 // and a browser that blocks storage simply counts as a new visitor each time.
 const VISITOR_KEY = "vb_visitor";
 function visitorId(): string | undefined {
+  // A browser sending Global Privacy Control asked not to be followed: count
+  // the visit, but keep no code that recognises it next time.
+  if ((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true) return undefined;
   try {
     const saved = window.localStorage.getItem(VISITOR_KEY);
     if (saved && /^[0-9a-f-]{36}$/i.test(saved)) return saved;

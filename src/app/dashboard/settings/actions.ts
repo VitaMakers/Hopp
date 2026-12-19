@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { detachDomain } from "@/lib/domains";
-import { cancelSubscriptionNow } from "@/lib/payments/billing";
+import { cancelSubscriptionNow, deleteCustomer } from "@/lib/payments/billing";
 import { createAdminClient, createClient, requireUser } from "@/lib/supabase/server";
 import { removeAccountUploads } from "@/lib/uploads";
 
@@ -49,6 +49,12 @@ export async function deleteAccount(_prev: DeleteState, form: FormData): Promise
   } catch (error) {
     console.error("cancel subscriptions on account delete failed", error);
     return { error: "Não conseguimos cancelar as assinaturas no Stripe, então a conta não foi excluída. Tente de novo em instantes." };
+  }
+
+  // Best effort: a Stripe hiccup here must not block the deletion itself.
+  const { data: billing } = await admin.from("account_billing").select("stripe_customer_id").eq("account_id", user.id).maybeSingle();
+  if (billing?.stripe_customer_id) {
+    await deleteCustomer(billing.stripe_customer_id).catch((error) => console.error("delete stripe customer failed", error));
   }
 
   const { error } = await admin.auth.admin.deleteUser(user.id);

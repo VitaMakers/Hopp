@@ -1,10 +1,10 @@
-import { isAdmin } from "@/lib/admin";
+import { isAdminUser } from "@/lib/admin";
 import { getOwner } from "./context";
 import { Sidebar } from "./Sidebar";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { user, profile, clients } = await getOwner();
-  const admin = isAdmin(user.email);
+  const admin = isAdminUser(user);
   return (
     <div className="flex min-h-screen bg-[#F3F2EE] text-stone-900 [font-variant-numeric:tabular-nums] selection:bg-[#D9DDFD]">
       <Sidebar isAdmin={admin} clients={clients} currentId={profile.id} plan={profile.plan} />
