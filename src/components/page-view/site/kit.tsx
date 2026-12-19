@@ -12,7 +12,20 @@ import { BlockLink, StillContext } from "../PremiumView";
 // design gets the same content (SiteCtx) and only decides how to draw it, so
 // all of them are edited, hidden and reordered by the same editor cards.
 
-export const SITE_PARTS = ["premium:hero", "premium:stats", "premium:nav", "premium:text", "premium:catalog", "premium:feature", "premium:links", "premium:hours", "premium:promo"];
+export const SITE_PARTS = ["premium:hero", "premium:buttons", "premium:stats", "premium:nav", "premium:text", "premium:catalog", "premium:feature", "premium:links", "premium:hours", "premium:promo"];
+
+// The page's part order: the owner's order, with any part it doesn't list yet
+// (e.g. one added in a later version) placed right after the part that comes
+// before it by default, so it shows up where it belongs.
+export function sitePartOrder(saved: string[]): string[] {
+  const order = saved.filter((id, i) => SITE_PARTS.includes(id) && saved.indexOf(id) === i);
+  SITE_PARTS.forEach((id, i) => {
+    if (order.includes(id)) return;
+    const prev = SITE_PARTS.slice(0, i).reverse().find((p) => order.includes(p));
+    order.splice(prev ? order.indexOf(prev) + 1 : 0, 0, id);
+  });
+  return order;
+}
 
 type ProductBlock = Extract<Block, { type: "product" }>;
 type LinkBlock = Extract<Block, { type: "link" }>;
@@ -56,7 +69,10 @@ export type SiteCtx = {
   chips: Action[];
   strip: string[];
   about: { label: string; title: string; body: string; image: string; quote: string; author: string };
-  catalog: { label: string; title: string; items: ProductBlock[] };
+  // "more" is the button under the showcase ("ver tudo"), with its own link.
+  catalog: { label: string; title: string; items: ProductBlock[]; more: Action };
+  // Buttons the owner added (the "Botões" part).
+  buttons: (Action & { style: "fill" | "outline" })[];
   feature: { image: string; image2: string; image3: string; tag: string; tags: string[]; big: string; label: string; title: string; text: string; button: string; href: string | null };
   links: { label: string; title: string; items: LinkBlock[] };
   hours: { title: string; note: string; days: { label: string; time: string; highlight: boolean; closed: boolean }[] };
@@ -67,7 +83,7 @@ export type SiteCtx = {
 
 // What a design returns: one node per part (null/undefined = nothing to draw)
 // plus its own footer. Keys are the part names without the "premium:" prefix.
-export type SiteNodes = Partial<Record<"hero" | "stats" | "nav" | "text" | "catalog" | "feature" | "links" | "hours" | "promo" | "footer", ReactNode>>;
+export type SiteNodes = Partial<Record<"hero" | "buttons" | "stats" | "nav" | "text" | "catalog" | "feature" | "links" | "hours" | "promo" | "footer", ReactNode>>;
 export type SiteRender = (c: SiteCtx) => SiteNodes;
 
 const img = (src: string) => imageSrc(src) ?? "";
@@ -80,6 +96,7 @@ export function buildSiteCtx(doc: PageDoc, handle: string | undefined, brand: st
   const p = doc.premium;
   const slide = p.heroSlides[0];
   const t = (s: string) => s.trim();
+  const off = (part: string) => p.hiddenParts.includes(part);
   return {
     doc,
     handle,
@@ -101,16 +118,24 @@ export function buildSiteCtx(doc: PageDoc, handle: string | undefined, brand: st
       cta2: { label: t(p.siteLabel), href: linkHref(p.siteUrl) },
       card: { label: t(slide?.productLabel ?? ""), name: t(slide?.productName ?? ""), price: t(slide?.price ?? ""), href: linkHref(slide?.url ?? "") },
     },
-    stats: (visible(doc, "stats")[0]?.items ?? []).filter((i) => t(i.value) || t(i.label)).slice(0, 4),
-    chipsTitle: t(p.navTitle),
-    chips: p.navLinks.filter((n) => t(n.label)).map((n) => ({ label: t(n.label), href: linkHref(n.url) })),
-    strip: p.benefits.map(t).filter(Boolean),
+    // A hidden part leaves nothing behind, even where a design draws its
+    // content inside another part (numbers on the cover, chips in a band…).
+    stats: off("premium:stats") ? [] : (visible(doc, "stats")[0]?.items ?? []).filter((i) => t(i.value) || t(i.label)).slice(0, 4),
+    chipsTitle: off("premium:nav") ? "" : t(p.navTitle),
+    chips: off("premium:nav") ? [] : p.navLinks.filter((n) => t(n.label)).map((n) => ({ label: t(n.label), href: linkHref(n.url) })),
+    strip: off("premium:nav") ? [] : p.benefits.map(t).filter(Boolean),
     about: { label: t(p.sectionTitle), title: t(p.aboutTitle), body: t(p.about), image: img(p.aboutImageUrl), quote: t(p.quote), author: t(p.credential) },
-    catalog: { label: t(p.catalogLabel), title: t(p.catalogTitle), items: visible(doc, "product") },
+    catalog: {
+      label: t(p.catalogLabel),
+      title: t(p.catalogTitle),
+      items: visible(doc, "product"),
+      more: { label: t(p.catalogButton ?? p.siteLabel), href: linkHref(p.catalogUrl ?? p.siteUrl) },
+    },
+    buttons: p.extraButtons.filter((b) => t(b.label)).map((b) => ({ label: t(b.label), href: linkHref(b.url), style: b.style })),
     feature: { image: img(p.featureImageUrl), image2: img(p.sizeImageUrl), image3: img(p.heroSlides[1]?.imageUrl ?? ""), tag: t(p.promoBadge), tags: p.featureTags.map(t).filter(Boolean), big: t(p.promoDiscount), label: t(p.featureLabel), title: t(p.featureTitle), text: t(p.promoNote), button: t(p.contactLabel), href: linkHref(p.featureUrl) },
     links: { label: t(p.linksLabel), title: t(p.linksTitle), items: visible(doc, "link") },
     hours: { title: t(p.hoursTitle), note: t(p.hoursNote), days: p.hours.filter((d) => t(d.label)) },
-    final: { title: t(p.ctaTitle), text: t(p.ctaText), button: t(p.ctaButton), href: linkHref(p.promoUrl) },
+    final: { title: t(p.ctaTitle), text: t(p.ctaText), button: t(p.ctaButton), href: linkHref(p.ctaUrl ?? p.promoUrl) },
     socials: doc.socials.map((s) => ({ platform: s.platform, href: socialHref(s) })).filter((s): s is { platform: PageDoc["socials"][number]["platform"]; href: string } => !!s.href),
     footerText: t(p.footer),
   };
@@ -118,11 +143,14 @@ export function buildSiteCtx(doc: PageDoc, handle: string | undefined, brand: st
 
 // A button/link that is not a block (cover buttons, feature button…). Draws
 // nothing when it has no label. `id` names the click in the page statistics.
+// Ids of the real buttons (not text links or cards): they get the "s-act"
+// class, so the button shape the owner picks applies to them.
+const BUTTON_IDS = new Set(["cta", "cta2", "cta-final", "feature", "catalog-all"]);
 export function Act({ c, to, id, className, children }: { c: SiteCtx; to: Action | { label: string; href: string | null }; id: string; className?: string; children?: ReactNode }) {
   if (!to.label) return null;
   return (
     <a
-      className={className}
+      className={BUTTON_IDS.has(id) || id.startsWith("btn-") ? `${className ?? ""} s-act` : className}
       href={to.href ?? "#"}
       target="_blank"
       rel="noopener noreferrer"
@@ -130,6 +158,21 @@ export function Act({ c, to, id, className, children }: { c: SiteCtx; to: Action
     >
       {children ?? to.label}
     </a>
+  );
+}
+
+// The owner's own buttons (the "Botões" part): drawn the same way in every
+// design, coloured by the theme (Destaque fills, the outline uses the text).
+export function SiteButtons({ c }: { c: SiteCtx }) {
+  if (!c.buttons.length) return null;
+  return (
+    <div className="s-buttons">
+      {c.buttons.map((b, i) => (
+        <Act key={i} c={c} to={b} id={`btn-${i + 1}`} className={`s-button ${b.style}`}>
+          <span>{b.label}</span> <ArrowRight />
+        </Act>
+      ))}
+    </div>
   );
 }
 

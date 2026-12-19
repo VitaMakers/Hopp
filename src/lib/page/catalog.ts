@@ -243,6 +243,9 @@ const THEME_BASE = {
   accent: "#3b6ef5",
   headingFont: "same",
   premium: "",
+  surface: "",
+  accentText: "",
+  siteButtonShape: "",
 } as const satisfies Partial<Theme>;
 
 const PRESETS: { name: string; theme: Theme }[] = [

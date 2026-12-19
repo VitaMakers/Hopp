@@ -1,7 +1,7 @@
 /* Lume — real estate (sky blue fading to white, yellow pills, one dark panel). */
 .site-lume {
   --lm-far: color-mix(in srgb, var(--s-bg) 10%, #f5f5f1);
-  --lm-card: #ffffff;
+  --lm-card: var(--s-surface, #ffffff);
   --lm-blue: color-mix(in srgb, var(--s-bg) 78%, #ffffff);
   --lm-dark: color-mix(in srgb, var(--s-text) 86%, #6f6f6f);
   --lm-on-dark: #ffffff;
@@ -15,7 +15,7 @@
 }
 .site-lume.site-dark {
   --lm-far: color-mix(in srgb, var(--s-bg) 82%, #000000);
-  --lm-card: color-mix(in srgb, var(--s-text) 10%, var(--s-bg));
+  --lm-card: var(--s-surface, color-mix(in srgb, var(--s-text) 10%, var(--s-bg)));
   --lm-blue: color-mix(in srgb, var(--s-text) 24%, var(--s-bg));
   --lm-dark: color-mix(in srgb, var(--s-bg) 62%, #000000);
   --lm-on-dark: var(--s-text);
@@ -30,7 +30,7 @@
 .site-lume .lm-brand b { display: block; font: 700 21px/1.1 var(--lm-head); letter-spacing: 0.05em; text-transform: uppercase; overflow-wrap: anywhere; }
 .site-lume .lm-brand small { margin-top: 2px; font-size: 11px; color: var(--lm-mut); }
 .site-lume .lm-logo { width: 36px; height: 36px; flex: none; object-fit: contain; }
-.site-lume .lm-round { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--lm-card); font-size: 21px; box-shadow: 0 4px 14px color-mix(in srgb, var(--s-text) 10%, transparent); }
+.site-lume .lm-round { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--lm-card); color: var(--s-on-surface, currentColor); font-size: 21px; box-shadow: 0 4px 14px color-mix(in srgb, var(--s-text) 10%, transparent); }
 .site-lume .lm-head { position: relative; z-index: 1; padding: 26px 20px 0; }
 .site-lume .lm-pill { display: inline-block; margin-bottom: 10px; padding: 5px 12px; border-radius: 999px; background: var(--s-accent); color: var(--s-on-accent); font-size: 11.5px; font-weight: 700; }
 .site-lume .lm-title { font: 700 clamp(29px, 8.7cqi, 36px)/1.04 var(--lm-head); letter-spacing: -0.005em; overflow-wrap: anywhere; }
@@ -116,7 +116,7 @@
 .site-lume .lm-about p { margin-top: 12px; font-size: 14.5px; line-height: 1.45; color: color-mix(in srgb, var(--s-text) 84%, transparent); white-space: pre-line; }
 .site-lume .lm-about blockquote { margin-top: 12px; margin-bottom: 0; padding-left: 12px; border-left: 3px solid var(--s-accent); font: 500 16px/1.35 var(--lm-head); }
 .site-lume .lm-about cite { display: block; margin-top: 6px; font: 500 12px/1.2 "Manrope Variable", sans-serif; color: var(--lm-mut); }
-.site-lume .lm-card { background: var(--lm-card); border-radius: 20px; box-shadow: 0 6px 20px color-mix(in srgb, var(--s-text) 6%, transparent); }
+.site-lume .lm-card { background: var(--lm-card); color: var(--s-on-surface, currentColor); border-radius: 20px; box-shadow: 0 6px 20px color-mix(in srgb, var(--s-text) 6%, transparent); }
 .site-lume .lm-stats, .site-lume .lm-insights { display: flex; flex-direction: column; gap: 10px; padding: 5px 14px; }
 .site-lume .lm-values { display: flex; padding: 14px 4px; }
 .site-lume .lm-values > div { flex: 1 1 0; min-width: 0; padding: 0 14px; overflow-wrap: anywhere; }
@@ -169,5 +169,5 @@
 .site-lume .lm-final .lm-cta { margin-top: 18px; }
 .site-lume .lm-footer { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 20px 22px; text-align: center; font-size: 12px; color: var(--lm-mut); }
 .site-lume .lm-socials { display: flex; gap: 8px; color: var(--s-text); }
-.site-lume .lm-socials a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--lm-card); }
+.site-lume .lm-socials a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--lm-card); color: var(--s-on-surface, currentColor); }
 .site-lume .lm-socials svg { width: 18px; height: 18px; }

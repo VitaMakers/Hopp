@@ -15,3 +15,12 @@
 /* On wide screens the page stays a phone-width column, centred. */
 .site-wrap { background: var(--s-bg); min-height: 100vh; }
 .site-wrap > .site { max-width: 480px; margin: 0 auto; }
+/* The owner's own buttons (the "Botões" part), the same in every design. */
+.site .s-buttons { display: flex; flex-direction: column; gap: 10px; padding: 18px 16px; }
+.site .s-button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; padding: 0 18px; border-radius: 14px; font-weight: 600; font-size: 15px; border: 1.5px solid var(--s-accent); }
+.site .s-button.fill { background: var(--s-accent); color: var(--s-on-accent); }
+.site .s-button.outline { background: transparent; color: var(--s-text); border-color: color-mix(in srgb, var(--s-text) 40%, transparent); }
+/* Button shape picked by the owner (empty = each design's own). */
+.site.s-shape-square .s-act, .site.s-shape-square .s-button { border-radius: 0 !important; }
+.site.s-shape-rounded .s-act, .site.s-shape-rounded .s-button { border-radius: 12px !important; }
+.site.s-shape-pill .s-act, .site.s-shape-pill .s-button { border-radius: 999px !important; }

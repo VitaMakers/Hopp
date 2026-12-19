@@ -268,8 +268,8 @@ export const pele: SiteRender = (c) => {
             </div>
           ) : null}
           <div className="pl-center">
-            <Act c={c} to={c.hero.cta2} id="catalog-all" className="pl-btn">
-              {c.hero.cta2.label} <ArrowRight />
+            <Act c={c} to={c.catalog.more} id="catalog-all" className="pl-btn">
+              {c.catalog.more.label} <ArrowRight />
             </Act>
           </div>
         </div>

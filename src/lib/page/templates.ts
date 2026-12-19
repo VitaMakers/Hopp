@@ -148,6 +148,9 @@ const baseTheme: Theme = {
   socialStyle: "icons",
   accent: "#ffffff",
   premium: "",
+  surface: "",
+  accentText: "",
+  siteButtonShape: "",
 };
 
 export function page(

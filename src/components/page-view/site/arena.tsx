@@ -164,8 +164,8 @@ export const arena: SiteRender = (c) => {
             </div>
           ) : null}
           <div className="ar-center">
-            <Act c={c} to={c.hero.cta2} id="catalog-all" className="ar-btn">
-              {c.hero.cta2.label}
+            <Act c={c} to={c.catalog.more} id="catalog-all" className="ar-btn">
+              {c.catalog.more.label}
               <i>
                 <ArrowRight />
               </i>
