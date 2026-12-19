@@ -807,9 +807,9 @@ function BlockView({ block, doc, handle, editing = false }: { block: Block; doc:
     case "countdown":
       return <Countdown title={block.title} endsAt={block.endsAt} />;
     case "subscribe":
-      return <SubscribeForm block={block} handle={handle} buttonClassName={btn} />;
+      return <SubscribeForm block={block} handle={handle} owner={ownerLabel(doc, handle)} buttonClassName={btn} />;
     case "form":
-      return <FormBlock block={block} handle={handle} buttonClassName={btn} />;
+      return <FormBlock block={block} handle={handle} owner={ownerLabel(doc, handle)} buttonClassName={btn} />;
     case "whatsapp": {
       const href = whatsappHref(block.phone, block.message);
       const label = (
@@ -1135,11 +1135,30 @@ function BuyButton({
   );
 }
 
+// Who receives what a visitor types on the page: its owner (the controller
+// under LGPD), named in the notice under every form.
+function ownerLabel(doc: PageDoc, handle?: string): string {
+  return doc.profile.name.trim() || (handle ? `@${handle}` : "o dono desta página");
+}
+
+function ConsentNote({ owner, purpose }: { owner: string; purpose: string }) {
+  return (
+    <p className="text-center text-[11px] leading-snug opacity-70">
+      Ao enviar, seus dados vão para <b>{owner}</b>, responsável por eles, para {purpose}. Você pode pedir a exclusão a qualquer momento.{" "}
+      <a href="/privacidade" target="_blank" rel="noreferrer" className="underline">
+        Política de Privacidade
+      </a>
+    </p>
+  );
+}
+
 function SubscribeForm({
   block,
   handle,
+  owner,
   buttonClassName,
 }: {
+  owner: string;
   block: Extract<Block, { type: "subscribe" }>;
   handle?: string;
   buttonClassName: string;
@@ -1180,13 +1199,7 @@ function SubscribeForm({
       <button type="submit" disabled={state === "sending"} className={buttonClassName}>
         {state === "sending" ? "Enviando..." : block.buttonText}
       </button>
-      <p className="text-center text-[11px] opacity-70">
-        Ao enviar, você concorda em receber contato e com a{" "}
-        <a href="/privacidade" target="_blank" rel="noreferrer" className="underline">
-          Política de Privacidade
-        </a>
-        .
-      </p>
+      <ConsentNote owner={owner} purpose="entrar em contato com você e enviar novidades" />
       {state === "error" ? <p className="text-center text-sm">Não deu certo. Tente de novo.</p> : null}
     </form>
   );
@@ -1195,8 +1208,10 @@ function SubscribeForm({
 function FormBlock({
   block,
   handle,
+  owner,
   buttonClassName,
 }: {
+  owner: string;
   block: Extract<Block, { type: "form" }>;
   handle?: string;
   buttonClassName: string;
@@ -1321,13 +1336,7 @@ function FormBlock({
       <button type="submit" disabled={state === "sending"} className={buttonClassName}>
         {block.buttonText || "Enviar"}
       </button>
-      <p className="text-center text-[11px] opacity-70">
-        Ao enviar, você concorda com a{" "}
-        <a href="/privacidade" target="_blank" rel="noreferrer" className="underline">
-          Política de Privacidade
-        </a>
-        .
-      </p>
+      <ConsentNote owner={owner} purpose="responder ao que você enviou" />
     </form>
   );
 }

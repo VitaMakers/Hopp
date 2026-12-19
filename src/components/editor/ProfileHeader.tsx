@@ -119,7 +119,7 @@ export function ProfileHeader({ doc, onChange, plan }: { doc: PageDoc; onChange:
         >
           {face}
         </button>
-        <input ref={avatarUpload.inputRef} type="file" accept="image/*" className="sr-only" onChange={avatarUpload.handle} />
+        <input ref={avatarUpload.inputRef} type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" className="sr-only" onChange={avatarUpload.handle} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15px] font-semibold">{profile.name || "Seu nome"}</span>
           <span className="block truncate text-[13px] text-stone-600">{avatarUpload.error ?? (avatarUpload.busy ? "Enviando a foto..." : "Foto, nome, bio, capa e redes")}</span>

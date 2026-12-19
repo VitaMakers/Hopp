@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BrandBar } from "@/components/page-view/BrandBar";
 import { BrandSignature } from "@/components/page-view/BrandSignature";
-import { Integrations } from "@/components/page-view/Integrations";
+import { PixelConsent } from "@/components/page-view/PixelConsent";
+import { Integrations, pixelServices } from "@/components/page-view/Integrations";
 import { PageView } from "@/components/page-view/PageView";
 import { APP_NAME, env } from "@/lib/env";
 import { showsBadge, showsBrandBar } from "@/lib/entitlements";
@@ -41,7 +42,6 @@ export default async function PublicPage({ params }: Params) {
   if (!page) notFound();
   return (
     <>
-    <Integrations ids={page.doc.integrations} />
     <PageView
       doc={page.doc}
       handle={page.handle}
@@ -54,6 +54,9 @@ export default async function PublicPage({ params }: Params) {
         ) : null
       }
     />
+    <PixelConsent handle={page.handle} services={pixelServices(page.doc.integrations)}>
+      <Integrations ids={page.doc.integrations} />
+    </PixelConsent>
     {showsBrandBar(page.doc, page.plan) ? (
       <BrandBar top={!page.doc.theme.premium} appName={APP_NAME} siteUrl={env.siteUrl()} title={page.doc.seo.title || page.doc.profile.name || `@${page.handle}`} />
     ) : null}

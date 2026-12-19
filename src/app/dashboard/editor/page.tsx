@@ -2,7 +2,7 @@ import { defaultPageDoc } from "@/lib/page/catalog";
 import { normalizeLegacyCover } from "@/lib/page/migrate";
 import { pageDocSchema } from "@/lib/page/schema";
 import { Editor } from "@/components/editor/Editor";
-import { isAdmin } from "@/lib/admin";
+import { isAdminUser } from "@/lib/admin";
 import { getOwner } from "../context";
 import { fetchAll } from "@/lib/supabase/fetch-all";
 
@@ -63,7 +63,7 @@ export default async function EditorPage() {
       initialDoc={doc}
       handle={profile.handle}
       plan={profile.plan}
-      courtesy={isAdmin(user.email)}
+      courtesy={isAdminUser(user)}
       publishedAt={page?.published_at ?? null}
       stats={{ views, clicks }}
     />

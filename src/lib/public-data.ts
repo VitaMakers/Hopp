@@ -4,9 +4,9 @@ import { normalizeHandle } from "@/lib/handles";
 import { canUseForms, enforcePlan } from "@/lib/entitlements";
 import { formBlockSchema, pageDocSchema, type PageDoc } from "@/lib/page/schema";
 import { createAdminClient } from "@/lib/supabase/server";
-import { isAdmin } from "@/lib/admin";
+import { isAdminUser } from "@/lib/admin";
 
-export type PublicForm = { id: string; ownerId: string; config: ReturnType<typeof formBlockSchema.parse> };
+export type PublicForm = { id: string; ownerId: string; ownerName: string; config: ReturnType<typeof formBlockSchema.parse> };
 
 // A standalone form read by its short code, for the public /f/[code] page and
 // the submit route. Only published config is ever used. A form whose owner is
@@ -18,10 +18,11 @@ export const getFormByCode = cache(async (code: string): Promise<PublicForm | nu
   if (!data) return null;
   const parsed = formBlockSchema.safeParse(data.config);
   if (!parsed.success) return null;
-  const { data: owner, error: ownerError } = await admin.from("profiles").select("plan").eq("id", data.owner_id).maybeSingle();
+  const { data: owner, error: ownerError } = await admin.from("profiles").select("plan, handle, display_name").eq("id", data.owner_id).maybeSingle();
   if (ownerError) throw serverError(ownerError);
   if (!canUseForms(owner?.plan)) return null;
-  return { id: data.id, ownerId: data.owner_id, config: parsed.data };
+  const ownerName = (owner?.display_name ?? "").trim() || (owner?.handle ? `@${owner.handle}` : "o dono deste formulário");
+  return { id: data.id, ownerId: data.owner_id, ownerName, config: parsed.data };
 });
 
 // `courtesy`: the page belongs to the platform admin account (its clients use
@@ -52,7 +53,7 @@ export const getPublishedPage = cache(async (rawHandle: string): Promise<PublicP
   if (profile.account_id) {
     try {
       const { data: account } = await admin.auth.admin.getUserById(profile.account_id);
-      courtesy = isAdmin(account.user?.email);
+      courtesy = isAdminUser(account.user);
     } catch {
       courtesy = false;
     }

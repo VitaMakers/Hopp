@@ -64,6 +64,16 @@ export async function cancelSubscriptionNow(subscriptionId: string): Promise<voi
   }
 }
 
+// LGPD: when the account is deleted, remove its customer (name, e-mail, saved
+// cards) from Stripe too. Invoices Stripe must keep by law stay on its side.
+export async function deleteCustomer(customerId: string): Promise<void> {
+  try {
+    await client().customers.del(customerId);
+  } catch (error) {
+    if (!isMissing(error)) throw error;
+  }
+}
+
 // The owner cancels the plan: it stays active until the end of the period
 // already paid, then Stripe ends it and the webhook drops the client to free.
 export async function cancelSubscriptionAtPeriodEnd(subscriptionId: string): Promise<void> {

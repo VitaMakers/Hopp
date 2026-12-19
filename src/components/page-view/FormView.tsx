@@ -10,7 +10,7 @@ import { DateField } from "./DateField";
 type FormConfig = Extract<Block, { type: "form" }>;
 const isDisplay = (t: string) => (FORM_DISPLAY_TYPES as readonly string[]).includes(t);
 
-export function FormView({ config, code }: { config: FormConfig; code: string }) {
+export function FormView({ config, code, owner }: { config: FormConfig; code: string; owner: string }) {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const viewed = useRef(false);
 
@@ -210,11 +210,10 @@ export function FormView({ config, code }: { config: FormConfig; code: string })
               {state === "sending" ? "Enviando..." : config.buttonText || "Enviar"}
             </button>
             <p className="text-center text-[11px] text-stone-400">
-              Ao enviar, você concorda com a{" "}
+              Ao enviar, seus dados vão para <b>{owner}</b>, responsável por eles, para responder ao que você enviou. Você pode pedir a exclusão a qualquer momento.{" "}
               <a href="/privacidade" target="_blank" rel="noreferrer" className="underline">
                 Política de Privacidade
               </a>
-              .
             </p>
           </form>
         )}
