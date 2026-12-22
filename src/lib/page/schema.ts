@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+// No `new Function` code generation: zod would probe for it in the browser,
+// which the Content-Security-Policy reports as a violation (next.config.ts).
+z.config({ jitless: true });
+
 // A page is one JSON document: profile header + typed blocks + theme.
 // The editor saves it as a draft; publishing copies it to the public version.
 // Fields added after launch have defaults, so pages saved earlier still parse.
