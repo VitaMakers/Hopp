@@ -22,6 +22,21 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: ["object-src 'none'", "base-uri 'self'", "frame-ancestors 'self'", "upgrade-insecure-requests"].join("; "),
   },
+  // The full policy (where scripts may come from), in "report only" mode: it
+  // blocks nothing yet, it only reports what it would block to
+  // /api/csp-report (Vercel logs). Once the logs show only noise, rename the
+  // key to Content-Security-Policy to enforce it. Inline scripts stay allowed
+  // because Next.js and the pixels' loaders are inline.
+  {
+    key: "Content-Security-Policy-Report-Only",
+    value: [
+      "script-src 'self' 'unsafe-inline' https://connect.facebook.net https://analytics.tiktok.com https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://vercel.live",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "frame-ancestors 'self'",
+      "report-uri /api/csp-report",
+    ].join("; "),
+  },
   // Isolate the browsing context from cross-origin windows it opens/opens it.
   { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
 ];
